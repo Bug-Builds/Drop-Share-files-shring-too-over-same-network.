@@ -151,8 +151,8 @@ button:active,.btn:not(.small,.secondary):active{transform:translateY(2px);box-s
 @media(max-width:380px){.brand{font-size:18px}.pair-tabs button{font-size:13px}.status{max-width:100px}.footer{font-size:10px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 
-.androidPanel{background:var(--paper);border:2px solid var(--edge);border-radius:17px;box-shadow:3px 4px var(--shadow);margin:19px 0 5px;overflow:hidden}
-.androidPanel a{display:flex;align-items:center;padding:14px;gap:12px;text-decoration:none;color:var(--ink);transition:background .2s}
+.androidPanel{background:var(--paper);border:2px solid var(--edge);border-radius:17px;box-shadow:3px 4px var(--shadow);margin:0 0 18px;overflow:hidden}
+.androidPanel a{display:flex;align-items:center;padding:10px 12px;gap:10px;text-decoration:none;color:var(--ink);transition:background .2s}
 .androidPanel a:hover{background:var(--soft)}
 .androidPanel svg{flex:none;width:40px;height:40px;background:#ffda68;color:#302451;padding:6px;border:2px solid;border-radius:12px;box-shadow:1px 2px}
 .androidPanel strong{font-size:16px;letter-spacing:-.5px;display:block}
@@ -187,6 +187,14 @@ button:active,.btn:not(.small,.secondary):active{transform:translateY(2px);box-s
 <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
 </defs></svg>
 <div class="app"><header class="topbar"><div class="brand"><span class="brand-mark"> <svg class="svg"><use href="#i-send"/></svg></span>DropShare</div><span id="connectionStatus" class="status" role="status"><span class="status-dot"></span><span id="statusText">Not connected</span></span><button id="themeBtn" aria-label="Toggle color theme"></button></header>
+<section class="androidPanel" aria-label="Android app">
+<a download="DropShare-1.4-beta.apk" href="./DropShare-1.4-beta.apk">
+<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M1 18a11 11 0 0 1 22 0Z"/><path stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="m4 4 4 6m12-6-4 6"/><g fill="#ffda68"><circle cx="7" cy="14" r="1.2"/><circle cx="17" cy="14" r="1.2"/></g></svg>
+<span><strong>Download Android APK</strong><small>1.4 beta · Android 10+ · 5.9 MB</small></span><b aria-hidden="true">↓</b></a>
+<details><summary>Offline sharing &amp; installation details</summary>
+<p>Use a code to connect to this website, or install the app on two Android phones for offline Nearby sharing with Google Play services.</p>
+<p>This standalone beta installs separately from DropShare Mini. Future beta builds may require uninstalling this version first.</p>
+SHA-256<code>0ef0a60e3bab4be57236c56ba00808ea6e4c7e176e94230f01d09ffbcec09b1e</code></details></section>
 <main class="card maincard">
 <svg class="flight" viewBox="0 0 224 80" shape-rendering="crispEdges" aria-hidden="true">
 <defs>
@@ -232,14 +240,7 @@ button:active,.btn:not(.small,.secondary):active{transform:translateY(2px);box-s
 <span class="offline-text"><strong>Nearby sharing</strong><small>Android to Android without internet</small></span>
 <span class="offline-arrow" aria-hidden="true">›</span></button>
 </main>
-<section class="androidPanel" aria-label="Android app">
-<a download="DropShare-1.4-beta.apk" href="./DropShare-1.4-beta.apk">
-<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M1 18a11 11 0 0 1 22 0Z"/><path stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="m4 4 4 6m12-6-4 6"/><g fill="#ffda68"><circle cx="7" cy="14" r="1.2"/><circle cx="17" cy="14" r="1.2"/></g></svg>
-<span><strong>Download Android APK</strong><small>1.4 beta · Android 10+ · 5.9 MB</small></span><b aria-hidden="true">↓</b></a>
-<details><summary>Offline sharing &amp; installation details</summary>
-<p>Use a code to connect to this website, or install the app on two Android phones for offline Nearby sharing with Google Play services.</p>
-<p>This standalone beta installs separately from DropShare Mini. Future beta builds may require uninstalling this version first.</p>
-SHA-256<code>0ef0a60e3bab4be57236c56ba00808ea6e4c7e176e94230f01d09ffbcec09b1e</code></details></section>
+
 <details class="activity card" id="activityBox"><summary><span class="left"><svg class="svg"><use href="#i-file"/></svg>Activity</span><span class="count" id="activityCount"></span><svg class="svg chev"><use href="#i-arrow-right"/></svg></summary><div class="activity-inner"><div class="activity-head"><div class="list-filters" id="filterTabs"><button class="active" data-filter="all">All</button><button data-filter="files">Files</button><button data-filter="messages">Messages</button></div><button id="clearBtn" class="btn ghost small">Clear done</button></div><div id="transferList" class="transfer-list"><div class="empty"><strong>No activity yet</strong>Files and messages appear here.</div></div><div class="android-quick" id="androidQuick"><span><strong>Received files</strong><br><small>Saved in Downloads / DropShare</small></span><button class="btn secondary small" type="button" id="openDownloadsBtn"><svg class="svg"><use href="#i-download"/></svg> Open</button></div><div class="statsline" style="margin-top:7px"><span id="metricCount">0</span> sent/received · <span id="metricBytes">0 B</span> · <span id="metricSpeed">—</span></div><details class="extras"><summary><svg class="svg"><use href="#i-zap"/></svg> Options</summary><label><input type="checkbox" id="autoDownload"> Automatically save received files</label><p>Paste screenshots with Ctrl/⌘ + V while connected. Auto-save depends on browser settings.</p></details></div></details>
 <footer class="footer"><span><svg class="svg"><use href="#i-shield"/></svg>Encrypted device-to-device sharing</span><button id="reloadBtn">Restart</button></footer>
 <div hidden aria-hidden="true"><span id="footerStatus"></span><span id="overviewHint"></span><span id="connectionRoute"></span></div>

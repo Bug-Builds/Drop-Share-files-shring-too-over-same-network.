@@ -243,9 +243,15 @@ body.dragging:has(#shareSection:not([hidden])):after{content:'Release to send fi
 <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.7 14.2A9 9 0 0 1 9.8 3.3a9 9 0 1 0 10.9 10.9Z"/></symbol>
 <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
 </defs></svg>
-<div class="app"><header class="topbar"><div class="brand"><span class="brand-mark"> <svg class="svg"><use href="#i-send"/></svg></span>DropShare</div><span id="connectionStatus" class="status" role="status"><span class="status-dot"></span><span id="statusText">Not connected</span></span><button id="themeBtn" aria-label="Toggle color theme"></button></header>
-<section class="world" aria-label="DropShare landscape">
-<h1>From here<br>to <strong>anywhere.</strong><i aria-hidden="true">✦</i></h1>
+<canvas id="valley" aria-hidden="true"></canvas><div class="app"><header class="topbar"><div class="brand"><span class="brand-mark"> <svg class="svg"><use href="#i-send"/></svg></span>DropShare</div><section class="androidPanel" aria-label="Android app">
+<a download="DropShare-1.4-beta.apk" href="./DropShare-1.4-beta.apk">
+<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M1 18a11 11 0 0 1 22 0Z"/><path stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="m4 4 4 6m12-6-4 6"/><g fill="#ffda68"><circle cx="7" cy="14" r="1.2"/><circle cx="17" cy="14" r="1.2"/></g></svg>
+<span><strong><span class="long">Download </span>APK ↓</strong><small>1.4 beta · Android 10+ · 5.9 MB</small></span><b aria-hidden="true">↓</b></a>
+<details><summary aria-label="Android installation details">i</summary><div class="popSheet"><strong>DropShare for Android</strong><p>1.4 beta · Android 10+ · 5.9 MB</p>
+<p>Use a code to connect to this website, or install the app on two Android phones for offline Nearby sharing with Google Play services.</p>
+<p>This standalone beta installs separately from DropShare Mini. Future beta builds may require uninstalling this version first.</p>
+SHA-256<code>0ef0a60e3bab4be57236c56ba00808ea6e4c7e176e94230f01d09ffbcec09b1e</code></div></details></section><button id="themeBtn" aria-label="Toggle color theme"></button></header>
+<main class="card maincard"><section class="world" aria-label="DropShare landscape">
 <div class="postcard"><button class="flight" type="button" aria-label="Play folder hop. Tap to jump over bugs"><svg viewBox="0 0 224 80" shape-rendering="crispEdges" aria-hidden="true">
 <defs>
  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#5446c7"/><stop offset=".48" stop-color="#b083ec"/><stop offset=".84" stop-color="#ffa59c"/><stop offset="1" stop-color="#ffe499"/></linearGradient>
@@ -254,7 +260,7 @@ body.dragging:has(#shareSection:not([hidden])):after{content:'Release to send fi
  <path id="fir" d="M0 0v-4h-5v-2h2v-3h-1v-1h2v-3h-1v-2h2v-3h1v-4h1v4h1v3h2v2H3v3h2v1H4v3h2v2H1v4z"/>
  <g id="wing"><path fill="#322454" d="M0 0h-6v-2h-5v-2h-6v7h2v3h2v4h3v3h5v2h5z"/><path fill="white" d="M0 2h-7V0h-5v-2h-3v4h2v2h4v2h-2v2h3v2h4v2h4z"/></g>
 </defs>
-<path fill="url(#sky)" d="M0 0h224v80H0z"/>
+<g class="gameSky"><path fill="url(#sky)" d="M0 0h224v80H0z"/>
 <g fill="#ffefda"><path d="M9 15h1v1H9zM52 25h1v1h-1zM76 10h1v1h-1zM131 8h1v1h-1zM151 20h1v1h-1zM211 26h1v1h-1zM185 7h1v1h-1zM35 10h1v1h-1zM103 12h1v1h-1z"/></g>
 <g class="glint"><use href="#star" x="23" y="23"/><use href="#star" x="137" y="49"/><use href="#star" x="163" y="13"/></g>
 <g class="glint late"><use href="#star" x="64" y="16"/><use href="#star" x="83" y="42"/><use href="#star" x="204" y="12"/></g>
@@ -271,7 +277,7 @@ body.dragging:has(#shareSection:not([hidden])):after{content:'Release to send fi
 <g id="morningBirds" fill="none" stroke="#352356" stroke-width="1.5"><path d="M0 18l4 3 4-3m6-6 3 2 3-2m-2 12 3 2 3-2"/></g>
 <g id="butterflies" fill="#ffdf57"><path d="M46 38l-4-3v5l4 1 4-1v-5zM180 19l-3-3v5l3 1 3-1v-5z"/></g>
 <g id="cityLights" stroke="#ffd66c" stroke-width="2" stroke-dasharray="2 4"><path d="M10 53h11m10 7h14m123 7h17m14-12h20m-15-5h12"/></g><g id="postTrain"><path fill="#392859" d="M0 62h54v6H0z"/><path stroke="#ffcd73" stroke-width="2" stroke-dasharray="3 2" d="M1 64h51"/></g><g opacity=".68" id="weatherLayer"></g><g id="hopTrack" display="none"><path fill="#261e48" d="M0 64h224v16H0z"/><path fill="#fec395" d="M0 64h224v2H0z"/><g id="hopBug"><path fill="#27183d" d="M-8 1v-6h2v-5h2v-3h2v3h4v-3h2v3h2v5h2v6z"/><path fill="#ff5864" d="M-5 0v-7H5v7z"/><path fill="#fff" d="M-4-6h2v2h-2zm5 0h2v2H1z"/></g></g>
-<g class="buddy"><g id="friendArt">
+</g><g class="buddy"><g id="friendArt">
 <g transform="translate(96 32)"><use class="wing" href="#wing"/></g><g transform="translate(128 32) scale(-1 1)"><use class="wing" href="#wing"/></g>
 <path fill="#322454" d="M94 26h2v-2h13v2h3v2h16v2h2v20h-2v2H96v-2h-2z"/>
 <path fill="#ff925b" d="M96 26h12v2h3v2h17v20H96z"/>
@@ -286,18 +292,11 @@ body.dragging:has(#shareSection:not([hidden])):after{content:'Release to send fi
 <g id="parcel"><path fill="#ffdf63" stroke="#2a1944" stroke-width="2" d="M-8-6H8V6H-8Z"/><path fill="none" stroke="#2a1944" d="M-8-6L0 1 8-6"/><image id="parcelPic" x="-8" y="-7" width="16" height="14" preserveAspectRatio="xMidYMid slice"/></g>
 <g id="sparkle" stroke="#fff99b" stroke-width="3"><path d="M112 8v10m0 27v10M88 32h10m28 0h10m-8-17-6 6m-20 20-6 6m0-32 6 6m20 20 6 6"/></g>
 </svg><span>▶ Tap to jump</span></button>
-<div class="sceneRow"><span id="sceneStatus">Ready to pair</span><button type="button" id="skySwitch" aria-label="Change sky"></button></div></div>
-<div class="skyTools"><button id="weatherBtn">☀ Clear</button><button id="skinBtn">Classic</button><span id="unlockInfo"></span></div><section class="androidPanel" aria-label="Android app">
-<a download="DropShare-1.4-beta.apk" href="./DropShare-1.4-beta.apk">
-<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M1 18a11 11 0 0 1 22 0Z"/><path stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="m4 4 4 6m12-6-4 6"/><g fill="#ffda68"><circle cx="7" cy="14" r="1.2"/><circle cx="17" cy="14" r="1.2"/></g></svg>
-<span><strong>Download Android APK</strong><small>1.4 beta · Android 10+ · 5.9 MB</small></span><b aria-hidden="true">↓</b></a>
-<details><summary>Offline sharing &amp; installation details</summary>
-<p>Use a code to connect to this website, or install the app on two Android phones for offline Nearby sharing with Google Play services.</p>
-<p>This standalone beta installs separately from DropShare Mini. Future beta builds may require uninstalling this version first.</p>
-SHA-256<code>0ef0a60e3bab4be57236c56ba00808ea6e4c7e176e94230f01d09ffbcec09b1e</code></details></section>
+<div class="sceneRow"><span id="sceneStatus">Ready to pair</span></div></div>
+
 </section>
-<main class="card maincard">
-<div class="section-label"><h2 id="sectionTitle">Online sharing</h2><span class="mini" id="queueBadge"></span></div>
+
+<div class="section-label"><h2 id="sectionTitle">Online sharing</h2><span id="connectionStatus" class="status" role="status"><span class="status-dot"></span><span id="statusText">Not connected</span></span></div><span class="mini" id="queueBadge"></span>
 <div class="devicebar" id="network"><div class="device" aria-label="This device"><span class="device-icon" id="localIcon"><svg class="svg"><use href="#i-monitor"/></svg></span><span class="device-info"><strong id="myName">This device</strong><small>You</small></span></div><span class="wire" aria-hidden="true"></span><div class="device remote waiting" id="remoteDevice"><span class="device-icon" id="remoteIcon"><svg class="svg"><use href="#i-monitor"/></svg></span><span class="device-info"><strong id="remoteName">Other device</strong><small id="remoteHint">Not connected</small></span></div></div>
 <div id="pairingControls"><div class="pair-tabs" id="pairTabs"><button class="active" type="button" aria-pressed="true" data-tab="host"><svg class="svg"><use href="#i-zap"/></svg>My code</button><button type="button" aria-pressed="false" data-tab="join"><svg class="svg"><use href="#i-link"/></svg>Enter code</button></div>
 <div id="hostPane" class="pair-content"><p class="helper">Use one code to send and receive files.</p><div hidden id="hostCode" class="code-digits" aria-live="polite"><span>–</span><span>–</span><span>–</span><span>–</span><span>–</span><span>–</span></div><div class="pair-actions"><button class="btn" id="createBtn">Create a code <svg class="svg"><use href="#i-arrow-right"/></svg></button><button id="copyCodeBtn" class="btn secondary" hidden><svg class="svg"><use href="#i-copy"/></svg> Copy</button><button id="copyLinkBtn" class="btn secondary" hidden>Invite link</button><button id="shareCodeBtn" class="btn secondary" hidden><svg class="svg"><use href="#i-send"/></svg> Share code</button></div><details hidden id="qrPane"><summary>▦ Show pairing QR</summary><div id="qrImage"></div><small>Scan with the other device’s camera. Share only with trusted people.</small></details><div id="waitLabel" class="pulse-inline" hidden><i></i>Waiting for another device…</div></div>
@@ -310,7 +309,7 @@ SHA-256<code>0ef0a60e3bab4be57236c56ba00808ea6e4c7e176e94230f01d09ffbcec09b1e</c
 <span class="offline-text"><strong>Nearby sharing</strong><small>Android to Android without internet</small></span>
 <span class="offline-arrow" aria-hidden="true">›</span></button>
 <div class="dock">
-<button id="roomsBtn">◎ Rooms</button><button id="radarBtn">◉ Radar</button><button id="ghost" aria-pressed="false">◌ Ghost off</button>
+<button id="roomsBtn"><svg class="svg"><use href="#i-message"/></svg>Rooms</button><button id="radarBtn"><svg class="svg"><use href="#i-globe"/></svg>Radar</button><button id="ghost" aria-pressed="false"><svg class="svg"><use href="#i-shield"/></svg>Ghost off</button>
 </div>
 <p id="ghostNote" hidden>On disconnect, clear this tab’s activity, drafts and partial files. Saved downloads stay on your device.</p>
 <section id="radarPane" hidden class="inset"><strong>Tab radar</strong><p>Find active codes in other tabs of this browser profile. For other devices, create a code and show its QR.</p><div id="signals"></div></section>
@@ -329,7 +328,7 @@ SHA-256<code>0ef0a60e3bab4be57236c56ba00808ea6e4c7e176e94230f01d09ffbcec09b1e</c
 </main>
 
 <details class="activity card" id="activityBox"><summary><span class="left"><svg class="svg"><use href="#i-file"/></svg>Activity</span><span class="count" id="activityCount"></span><svg class="svg chev"><use href="#i-arrow-right"/></svg></summary><div class="activity-inner"><div class="activity-head"><div class="list-filters" id="filterTabs"><button class="active" data-filter="all">All</button><button data-filter="files">Files</button><button data-filter="messages">Messages</button></div><button id="clearBtn" class="btn ghost small">Clear done</button></div><div id="transferList" class="transfer-list"><div class="empty"><strong>No activity yet</strong>Files and messages appear here.</div></div><div class="android-quick" id="androidQuick"><span><strong>Received files</strong><br><small>Saved in Downloads / DropShare</small></span><button class="btn secondary small" type="button" id="openDownloadsBtn"><svg class="svg"><use href="#i-download"/></svg> Open</button></div><div class="statsline" style="margin-top:7px"><span id="metricCount">0</span> sent/received · <span id="metricBytes">0 B</span> · <span id="metricSpeed">—</span></div><details class="extras"><summary><svg class="svg"><use href="#i-zap"/></svg> Options</summary><label><input type="checkbox" id="autoDownload"> Automatically save received files</label><p>Paste screenshots with Ctrl/⌘ + V while connected. Auto-save depends on browser settings.</p></details></div></details>
-<footer class="footer"><span><svg class="svg"><use href="#i-shield"/></svg>Encrypted device-to-device sharing</span><button id="reloadBtn">Restart</button></footer>
+<footer class="footer"><span><svg class="svg"><use href="#i-shield"/></svg>Encrypted device-to-device sharing</span><button id="reloadBtn">Restart</button></footer><div class="landbar"><button type="button" id="skySwitch" aria-label="Change sky"></button><time id="sceneClock"></time><span class="spacer"></span><details class="skyTools"><summary aria-label="Scene and game settings">☷</summary><div class="popSheet"><strong>Scene &amp; game</strong><button id="weatherBtn">☀ Clear</button><button id="skinBtn">Classic</button><span id="unlockInfo"></span></div></details></div>
 <div hidden aria-hidden="true"><span id="footerStatus"></span><span id="overviewHint"></span><span id="connectionRoute"></span></div>
 </div><div class="toast-stack" id="toasts" aria-live="polite"></div>
 <script src="./qr.js"></script><script src="./zip.js"></script><script async src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script><script>'use strict';
@@ -375,15 +374,16 @@ function setStatus(text,cls=''){
  const el=$('#connectionStatus');el.className='status '+cls;$('#statusText').textContent=text;$('#footerStatus').textContent=text;}
 const vista=document.querySelector('.flight'),skySwitch=document.querySelector('#skySwitch'),sceneStatus=document.querySelector('#sceneStatus')
 const skies=[
- ['Sunrise','#698dea','#ffadaa','#ffe4a4','#fff4d9'],
- ['Daylight','#388fea','#67d7ff','#beebfa','#ffecb9'],
- ['Sunset','#5446c7','#b083ec','#ffa59c','#ffe499'],
- ['Midnight','#111637','#302865','#6358a5','#ff9f9f']]
+ ['Morning','#698dea','#ffadaa','#ffe4a4','#fff4d9'],
+ ['Afternoon','#388fea','#67d7ff','#beebfa','#ffecb9'],
+ ['Evening','#5446c7','#b083ec','#ffa59c','#ffe499'],
+ ['Night','#111637','#302865','#6358a5','#ff9f9f']]
 let skyChoice=-1,nightHour=-1,celebrate
 function setSky(){
  const hour=new Date().getHours()
  nightHour=hour
- const n=skyChoice<0?(hour<5||hour>=20?3:hour<9?0:hour<17?1:2):skyChoice
+ if(!safeRead('dropshare-theme'))setTheme(hour>=20||hour<5?'dark':'light')
+ const n=skyChoice<0?(hour<5||hour>=20?3:hour<12?0:hour<17?1:2):skyChoice
  document.querySelectorAll('#sky stop').forEach((el,i)=>el.setAttribute('stop-color',skies[n][i+1]))
  vista.dataset.period=String(n);vista.dataset.night=String(n===3)
  skySwitch.textContent=(skyChoice<0?'Auto · ':'')+skies[n][0]+' ↻'
@@ -443,7 +443,7 @@ function wipe(){clearPic();
  renderFilter();updateMetrics()
 }
 $('#ghost').onclick=()=>{
- ghost=!ghost;$('#ghost').textContent=ghost?'● Ghost on':'◌ Ghost off'
+ ghost=!ghost;$('#ghost').innerHTML=ico('shield')+(ghost?'Ghost on':'Ghost off')
  $('#ghost').setAttribute('aria-pressed',String(ghost));$('#ghostNote').hidden=!ghost
  if(ghost)partial=null; if(ghost)try{sessionStorage.removeItem(sessionKey)}catch{}
 }
@@ -1246,5 +1246,255 @@ $('#roomFiles').onchange=async e=>{
 }
 const invitation=new URLSearchParams(location.search).get('room')
 if(!role&&/^\d{6}$/.test(invitation||'')){$('#roomInput').value=invitation;modal.showModal()}
+})()
+</script><style>html{background:#202344}
+body{background:none;display:block;padding:0;--round:24px;--stroke:color-mix(in srgb,var(--ink) 10%,transparent)}
+:root{--paper:#fffefa;--ink:#201e37;--accent:#593cda;--button:#6346ea;--soft:#f1eff9;--muted:#64637b;--line:#e7e4f0}
+:root[data-theme=dark]{--paper:#1c1b33;--ink:#faf7ff;--line:#393853;--soft:#2c2a48;--accent:#b9aeff;--button:#7456ee}
+#valley{display:block;position:fixed;inset:0;width:100%;height:100%;image-rendering:pixelated;pointer-events:none}
+.app{position:relative;display:flex;flex-direction:column;align-items:center;gap:14px;min-height:100svh;margin:auto;width:100%;padding:max(18px,env(safe-area-inset-top)) clamp(14px,4vw,64px) max(20px,env(safe-area-inset-bottom))}
+.topbar{width:min(100%,1320px);border:0;gap:14px;padding:0 0 10px;position:relative;z-index:3}
+.brand{font:800 25px/1 system-ui;letter-spacing:-1.4px;color:white;text-shadow:0 2px 7px #15163860}
+.brand-mark{border:0;border-radius:12px;background:#ffdd77;box-shadow:0 3px 0 #a56032;transform:rotate(-6deg);height:36px;width:36px}
+.androidPanel{border:0;display:flex;align-items:center;order:0;overflow:visible;background:none;position:relative;box-shadow:none;margin:0}
+.androidPanel a,#themeBtn,.androidPanel summary,.skyTools summary,#skySwitch{border:1px solid #fff4;background:#14143888;color:white;backdrop-filter:blur(15px);border-radius:40px;min-height:42px;padding:0 17px;gap:9px;box-shadow:none;display:flex;align-items:center;font:600 13px system-ui}
+.androidPanel a:hover,#themeBtn:hover,.skyTools summary:hover,#skySwitch:hover,.androidPanel summary:hover{background:#1d194ccc}
+.androidPanel a strong{font:inherit;white-space:nowrap}
+.androidPanel a small,.androidPanel b{display:none}
+.androidPanel a svg{width:21px;height:21px;padding:0;background:none;color:#bfffad;border:0;box-shadow:none}
+.androidPanel details{padding:0;border:0;position:static}
+.androidPanel summary,#themeBtn,.skyTools summary{width:42px;min-width:42px;justify-content:center;padding:0;list-style:none}
+.androidPanel summary{margin-left:6px;font:italic 700 17px Georgia}
+.androidPanel details summary:after{display:none}
+.popSheet{position:absolute;right:0;top:calc(100% + 10px);background:var(--paper);border-radius:18px;width:min(324px,84vw);padding:18px;color:var(--ink);box-shadow:0 16px 46px #11112d44;font:14px/1.5 system-ui}
+.popSheet p{margin:6px 0 12px}
+.popSheet code{font-size:11px;color:var(--muted)}
+.maincard,.activity{align-self:center;margin:0;width:min(100%,458px);border:1px solid #ffffff50;background:var(--paper);border-radius:var(--round);box-shadow:0 18px 56px #14103930,0 3px 9px #1410390c}
+.maincard{margin-top:auto;padding:18px 28px 21px;position:relative}
+.maincard .world{display:block;width:100%}
+.postcard{background:none;box-shadow:none;border:0;overflow:visible}
+.world .flight{width:100%;height:86px;display:grid;place-items:center;overflow:hidden;border-radius:15px;background:linear-gradient(130deg,#c8befc33,#9ccfff38);margin:0 0 12px;border:0}
+.flight:not(.running)>svg{height:100%;width:auto;max-width:100%;position:absolute;inset:0;margin:auto}
+.flight:not(.running) .gameSky{display:none}
+.world .flight.running{height:auto;display:block}
+.flight:not(.running)>span{right:9px;bottom:6px;font:600 10px system-ui;color:var(--muted);background:none;box-shadow:none;padding:4px}
+.flight:not(.running):hover>span{color:var(--accent)}
+.flight:not(.running):before{content:'✦';position:absolute;top:23%;left:21%;color:#ffad2c;font-size:19px}
+.flight:not(.running):after{content:'✧';position:absolute;top:14%;right:24%;color:var(--accent);font-size:18px}
+.sceneRow{display:none}
+.postcard:has(.linked) .sceneRow{display:flex;justify-content:center;padding:0 0 8px}
+.maincard .section-label{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0}
+#sectionTitle{font:750 24px/1.2 system-ui;letter-spacing:-1px}
+.section-label:after{display:none}
+#connectionStatus{background:none;border:0;max-width:44%;padding:0;font-size:11px;text-align:right;line-height:1.2;gap:6px}
+.status-dot{flex:none}
+.maincard #pairingControls{padding:0}
+#pairTabs{margin:19px 0 12px;border:0;border-radius:14px;padding:4px}
+#pairTabs button{min-height:41px;font-weight:600}
+.maincard #hostPane .helper,.maincard #joinPane .helper{margin:17px 0;color:var(--muted)}
+.maincard .btn:not(.small,.secondary){border:0;box-shadow:0 4px 12px #5638c32b;background:linear-gradient(110deg,#7554f7,#5639d7);border-radius:14px}
+#createBtn,#joinBtn{min-height:50px}
+.connect-note{margin:15px 0 0}
+.maincard .dock{border-top:1px solid var(--line);margin-top:17px;padding-top:15px;gap:6px}
+.maincard .dock button{background:none;border:1px solid var(--line);border-radius:11px;font-size:12px;min-height:42px;gap:6px;font-weight:600;padding:8px}
+.maincard .dock button:hover,.maincard .dock button[aria-pressed=true]{color:var(--accent);background:var(--soft)}
+.dock .svg{color:var(--accent);width:16px;height:16px}
+#activityBox{margin:0;border-radius:17px;box-shadow:0 8px 24px #110e3426}
+#activityBox>summary{padding:15px 22px;font-size:14px}
+#activityBox>summary .left .svg{color:var(--accent)}
+.footer{margin:0 auto auto;color:#fff;width:min(100%,440px);justify-content:center;text-shadow:0 1px 5px #080821;gap:16px;font-size:12px}
+.footer button{color:inherit;text-shadow:inherit;padding:5px}
+.landbar{display:flex;gap:8px;width:min(100%,1320px);justify-content:space-between;align-items:center;padding-top:8px}
+.skyTools{position:relative;display:block}
+.skyTools .popSheet{top:auto;bottom:52px;display:grid;gap:10px}
+.skyTools summary{font-size:19px}
+#skySwitch{font-size:12px}
+#sceneClock{margin-left:12px;color:#fff;font:600 13px monospace;text-shadow:0 2px 6px #0008}
+.landbar .spacer{flex:1}
+dialog{border:1px solid var(--line);box-shadow:0 26px 80px #15133244}
+@media(max-width:560px){
+.app{gap:12px;padding-inline:13px}
+.brand{font-size:20px;gap:6px;letter-spacing:-1.2px}
+.brand-mark{width:29px;height:29px;border-radius:9px}
+.topbar{gap:7px}
+.androidPanel a{font-size:12px;padding:0 12px;gap:5px;min-height:38px}
+.androidPanel a svg{width:18px;height:18px}
+.androidPanel a .long{display:none}
+.androidPanel summary,#themeBtn{min-width:35px;width:35px;min-height:37px}
+.androidPanel .popSheet{right:-39px}
+.maincard{padding:14px 17px 17px}
+#sectionTitle{font-size:21px}
+#connectionStatus{max-width:40%;font-size:10px}
+.world .flight{height:71px}
+.maincard .dock button{font-size:11px;padding:8px 4px}
+#pairTabs{margin-top:14px}#pairTabs button{min-height:37px}
+.maincard #hostPane .helper,.maincard #joinPane .helper{margin:13px 0}
+#sceneClock{margin-left:0}
+.footer{font-size:11px;gap:7px}
+}
+@media(max-width:365px){.androidPanel a svg,.dock .svg,#sceneClock{display:none}.androidPanel a{padding:0 9px}.brand{font-size:18px}.footer{font-size:10px}#sectionTitle{font-size:18px}}
+</style>
+<script>
+function clockFace(){$('#sceneClock').textContent=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}
+clockFace();setInterval(clockFace,15000)
+document.addEventListener('click',e=>{for(const el of document.querySelectorAll('.skyTools[open],.androidPanel details[open]'))if(!el.contains(e.target))el.open=false})
+;(()=>{
+const canvas=document.querySelector('#valley')
+if(!canvas?.getContext)return
+const ctx=canvas.getContext('2d')
+if(!ctx)return
+// sky, haze, horizon, sun, distant ridges, middle slopes, treeline, water, shadows, highlights
+const palettes=[
+ ['#698cdc','#ffc2b5','#ffeba0','#fffaca','#c28fa5','#946f99','#665882','#ffb799','#352e5b','#ffe8ad'],
+ ['#398ce1','#80d9fa','#d3f9eb','#fff7b2','#7ab3c8','#457fa0','#2b666e','#54b6d0','#193e52','#d3fff7'],
+ ['#5941b8','#ee80ad','#ffbb67','#ffe39b','#ba6595','#83488d','#433379','#ed8198','#211940','#ffce78'],
+ ['#0a1033','#28377d','#a17aba','#fff5d1','#554b92','#34336c','#20234d','#394075','#101330','#b0c6ff']]
+let W,H,seed,p,phase,sx,sy,sea,still
+const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)
+const box=(x,y,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(Math.floor(x),Math.floor(y),Math.ceil(w),Math.ceil(h))}
+function grad(y,b,...cols){const f=ctx.createLinearGradient(0,y,0,b);cols.forEach((c,i)=>f.addColorStop(i/(cols.length-1),c));return f}
+function pine(x,y,h,c){
+ box(x-h*.024,y-h,h*.05,h,c)
+ for(let k=0;k<4;k++){
+ const top=y-h+h*.15*k
+ for(let j=0;j<h*(.23+.042*k);j+=2){
+ const r=(.5+rand()*.15)*j
+ box(x-r,top+j,r*2+1,2,c)
+ }
+ }
+}
+function sky(){
+ seed=810
+ box(0,0,W,H,grad(0,sea,p[0],p[1],p[2]))
+ const r=Math.round(Math.min(W,H)*.071)
+ let glow=ctx.createRadialGradient(sx,sy,r,sx,sy,4*r)
+ glow.addColorStop(0,p[3]+'66');glow.addColorStop(1,p[3]+'00');box(0,0,W,sea,glow)
+ if(phase===3||phase===2){
+ for(let i=0;i<W*.43;i++){
+ const x=rand()*W,y=rand()*H*.44
+ ctx.globalAlpha=.2+.68*rand()
+ box(x,y,1,1,'#ffffff')
+ if(i%19===0){box(x-1,y,3,1,p[3]);box(x,y-1,1,3,p[3])}
+ }}
+ ctx.globalAlpha=1
+ for(let i=-r;i<=r;i++){
+ const a=Math.sqrt(r*r-i*i)
+ if(phase!==3||i>r*.65||i< -r*.99)box(sx-a,sy+i,2*a,1,p[3])
+ else box(sx-a,sy+i,Math.min(a*2,Math.max(0,a+r*.51-Math.sqrt(Math.max(0,r*r*.73-(i+r*.24)**2)))),1,p[3])
+ }
+ for(let i=0;i<15;i++){
+ const x=rand()*W,y=H*(.09+rand()*.33),s=H/360*(.55+rand())
+ if(Math.abs(x-sx)<r*3&&Math.abs(y-sy)<r*1.6)continue
+ ctx.globalAlpha=phase===3?.08:.32
+ for(let j=-7;j<9;j++){let h=(3+Math.max(0,11-Math.abs(j*3))+rand()*3)*s;box(x+j*Math.round(5*s),y-h,Math.round(5*s),h,p[3])}
+ box(x-50*s,y,110*s,s,p[3]);box(x-24*s,y+4*s,38*s,s,p[3])
+ }
+ ctx.globalAlpha=1
+ seed=54
+ for(let j=0;j<3;j++){
+ let noise=0
+ for(let x=0;x<W;x+=2){
+ const t=x/W
+ noise=noise*.94+(rand()-.5)*3
+ const ridge=.47+j*.075-.1*Math.cos(7*t+j*.9)-.055*Math.sin(t*22+j*2)-.026*Math.cos(t*56-j)
+ const y=H*ridge+noise
+ box(x,y,2,H,p[4+j])
+ if(j===0&&ridge<.37)box(x,y,2,(.37-ridge)*H*.43+rand()*3,p[9]+'90')
+ if(j===2&&rand()<.7)pine(x,y+3,4+rand()*9,p[6])
+ }}
+ box(0,sea,W,H-sea,grad(sea,H,p[7],p[8]))
+ for(let i=0;i<W*1.4;i++){
+ const x=rand()*W,y=sea+rand()*(H-sea)
+ ctx.globalAlpha=rand()*.38
+ box(x,y,rand()*15+1,1,Math.abs(x-sx)<W*.095?p[3]:p[5])
+ }
+ ctx.globalAlpha=1
+}
+function foreground(){
+ seed=132
+ const bridge=sea-H*.065
+ for(let x=0;x<W*.46;x+=25){box(x,bridge,4,H*.073,p[8]);for(let i=0;i<11;i++){box(x+i,bridge+11-i,2,3,p[8]);box(x+25-i,bridge+11-i,2,3,p[8])}}
+ box(0,bridge,W*.46,3,p[8])
+ for(let x=0;x<W;x+=2){
+ let t=x/W,edge=Math.min(t,1-t)
+ let y=H*(.72+edge*.79+.023*Math.sin(t*31))
+ if(t>.73)y=Math.min(y,H*(.757+(.95-t)*.2))
+ box(x,y,2,H,p[8])
+ if(edge<.28&&rand()<.19&&(t<.72||t>.93))pine(x,y+6,7+rand()*H*.14,p[8])
+ }
+ for(let i=0;i<Math.floor(W*.23);i++){
+ const v=i/(W*.23),x=W*.34+i,y=sea-2-H*.105*Math.sin(v*Math.PI)
+ box(x,y,1,sea-y+4,p[6])
+ if(i%6===0)pine(x,y+3,H*(.025+rand()*.055),p[6])
+ }
+ for(let j=0;j<15;j++){
+ const x=W*.72+j*W*.013,y=H*(.81+rand()*.04)
+ box(x,y,3+rand()*5,1,p[6])
+ }
+ const x=W*.815,y=H*.76,s=Math.min(W/370,H/255)
+ ctx.save();ctx.translate(Math.round(x),Math.round(y));ctx.scale(s,s)
+ box(-19,-16,38,19,p[6]);box(-17,-26,4,11,p[8])
+ for(let i=0;i<13;i++)box(-12-i,-30+i,24+i*2,2,p[8])
+ box(-4,-10,8,13,p[8])
+ for(let side of [-1,1]){
+ box(side*11-4,-11,8,8,p[8])
+ for(let j=0;j<2;j++)for(let k=0;k<2;k++)box(side*11-3+j*4,-10+k*4,3,3,phase===1?p[7]:'#ffcb6a')
+ }
+ ctx.restore()
+ for(let i=0;i<28;i++){
+ let t=rand()*.078
+ pine(W*(i%2?t:1-t),H+6,H*(.17+rand()*.32),p[8])
+ }
+ for(let i=0;i<120;i++)box(rand()*W,H-1-rand()*H*.055,2,1,p[6])
+}
+function paint(){
+ const n=Number(vista.dataset.period||0)
+ const w=Math.max(240,Math.round(innerWidth/2.45)),h=Math.round(w*innerHeight/innerWidth)
+ if(w===W&&h===H&&phase===n)return
+ W=canvas.width=w;H=canvas.height=h;phase=n;p=palettes[n];sea=H*.71
+ sx=W*(W<H?.82:.17);sy=H*(W<H?.158:phase===2?.37:.24)
+ sky();foreground()
+ still=document.createElement('canvas');still.width=W;still.height=H;still.getContext('2d').drawImage(canvas,0,0)
+}
+function animate(){
+ paint()
+ if(document.hidden||matchMedia('(prefers-reduced-motion: reduce)').matches)return
+ const t=performance.now()/1000
+ ctx.drawImage(still,0,0)
+ seed=54
+ for(let i=0;i<56;i++){
+ const y=sea+rand()*H*.23
+ const x=sx+(rand()-.5)*W*.17+Math.sin(t+i)*4
+ if(x<W*.12||x>W*.86||y>H*(.7+Math.min(x/W,1-x/W)*.7))continue
+ ctx.globalAlpha=.27+.23*Math.cos(t*2+i)
+ box(x,y,rand()*10+1,1,p[9])
+ }
+ ctx.globalAlpha=1
+ const train=(t*12)%(W*.48+160)-80
+ if(train<W*.36){
+ ctx.save();ctx.beginPath();ctx.rect(0,0,W*.36,H);ctx.clip()
+ for(let j=0;j<4;j++){
+ const x=train-j*19,y=sea-H*.065-7
+ box(x,y,18,7,p[8]);box(x,y+5,18,1,'#f66e52')
+ for(let k=0;k<4;k++)box(x+2+k*4,y+1,2,2,'#ffda86')
+ }
+ ctx.restore()
+ }
+ if(phase===3){
+ for(let i=0;i<20;i++){ctx.globalAlpha=.45+.42*Math.sin(i+t*2);box(rand()*W,rand()*H*.37,1,1,'#ffffff')}
+ }else for(let i=0;i<5;i++){
+ const x=(t*6+i*10)%W,y=H*.31+Math.sin(i)*8+Math.cos(t+i)
+ box(x,y,2,1,p[8]);for(let d of [-1,1])box(x+d*2,y+Math.round(Math.sin(t*4+i)),2,1,p[8])
+ }
+ ctx.globalAlpha=1
+ const weather=$('#weatherBtn').textContent
+ if(!weather.includes('Clear')){
+ const rain=weather.includes('Rain')
+ ctx.globalAlpha=.45;seed=187
+ for(let i=0;i<140;i++)box(rand()*W+Math.sin(t+i)*4,(rand()*H+t*(rain?95:16))%H,1,rain?5:1.5,'white')
+ ctx.globalAlpha=1
+ }
+}
+paint();setInterval(animate,100);addEventListener('resize',paint);document.addEventListener('visibilitychange',()=>{if(!document.hidden){setSky();paint()}})
 })()
 </script></body></html>

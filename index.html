@@ -1,6 +1,6 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#eef4ee"><title>DropShare — Share files between devices</title><style>
-:root{--bg:#eef4ee;--paper:#fffefa;--ink:#143d36;--muted:#536e66;--line:#dce6de;--soft:#edf3ed;--accent:#006958;--on:#fff;--hot:#fa7141;--bad:#b33824}
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#ede9ff"><title>DropShare — Share files between devices</title><style>
+:root{--bg:#ede9ff;--paper:#fffefa;--ink:#143d36;--muted:#536e66;--line:#dce6de;--soft:#edf3ed;--accent:#006958;--on:#fff;--hot:#fa7141;--bad:#b33824}
 :root[data-theme=dark]{color-scheme:dark;--bg:#0e201e;--paper:#192f2b;--ink:#f5f6eb;--muted:#b1c8be;--line:#35504a;--soft:#253f38;--accent:#85e1bf;--on:#102b24;--bad:#ff9c84}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -96,6 +96,60 @@ details[open]>summary .chev{transform:rotate(-90deg)}
 .device-info{display:block}
 #network.connected .wire{width:14%}
 #messageInput::placeholder{color:var(--muted)}
+:root{--bg:#ede9ff;--paper:#fffcf6;--ink:#292043;--muted:#645d79;--line:#ded7ed;--soft:#eee9fa;--accent:#6543d6;--on:white;--hot:#ff906b;--bad:#b42c44;--edge:#302451;--shadow:#342953;--button:#6844df}
+:root[data-theme=dark]{color-scheme:dark;--bg:#161328;--paper:#26213d;--ink:#fff5e2;--muted:#c3bdd9;--line:#494160;--soft:#363052;--accent:#c4aeff;--on:#24173b;--bad:#ffacaa;--edge:#82779f;--shadow:#090719;--button:#7956ea}
+body{background-image:radial-gradient(circle at center,var(--line) 1px,transparent 1.2px);background-size:19px 19px}
+.app{width:min(100%,454px)}
+.card{border:2px solid var(--edge);box-shadow:4px 5px 0 var(--shadow);border-radius:20px}
+.topbar{padding:0 0 14px}
+.brand{font:900 23px/1.2 ui-rounded,"Arial Rounded MT Bold",system-ui;letter-spacing:-1.25px}
+.brand-mark{color:#271b47;background:#ffda68;border:2px solid #271b47;border-radius:9px;box-shadow:2px 2px #271b47}
+.brand-mark .svg{stroke-width:2.3}
+#themeBtn,.activity{border:2px solid var(--edge);box-shadow:2px 3px var(--shadow);border-radius:13px}
+.status{font-weight:600}
+.flight{border-bottom:2px solid var(--edge);margin-bottom:21px}
+h2{font:850 27px/1.18 ui-rounded,"Arial Rounded MT Bold",system-ui;letter-spacing:-1.2px}
+.pair-tabs{position:relative;isolation:isolate;border:1px solid var(--line);gap:0}
+.pair-tabs:before{content:"";position:absolute;inset:4px auto 4px 4px;width:calc(50% - 4px);background:var(--paper);border-radius:10px;box-shadow:0 2px 4px #25144b20;transition:transform .28s cubic-bezier(.2,.8,.2,1);z-index:-1}
+.pair-tabs.join:before{transform:translateX(100%)}
+.pair-tabs .active{background:none;box-shadow:none;color:var(--accent)}
+.pair-tabs .svg{width:16px}
+.btn:not(.small,.secondary){background:var(--button);color:white;border:2px solid #302451;box-shadow:0 3px #302451;font-weight:700;font-size:15px;min-height:48px}
+button,.zone,.action,.chev{transition:transform .17s,background .2s,box-shadow .17s}
+button:active,.btn:not(.small,.secondary):active{transform:translateY(2px);box-shadow:none}
+#createBtn .svg{transition:transform .2s}
+#createBtn:hover .svg{transform:translateX(5px)}
+.code-digits>*{border:1px solid var(--line);font-weight:800;color:var(--accent)}
+.activity{margin-top:18px}
+.footer{padding-top:11px}
+.footer span{display:flex;gap:5px;align-items:center}
+.footer .svg{width:14px}
+.device-icon{background:var(--soft);display:grid;place-items:center;width:48px;height:48px;margin:0 auto 7px;border-radius:15px;color:var(--accent)}
+.device-icon .svg{width:25px;height:25px}
+.wire{position:relative;border-color:var(--accent)}
+.wire:before{content:'';position:absolute;top:-5px;left:0;width:8px;height:8px;background:var(--hot);border-radius:3px;animation:travel 2s infinite alternate ease-in-out}
+.sending .wire:before,.receiving .wire:before{animation-duration:.5s}
+.zone{padding:26px 5px;border-width:2px}
+.zone:hover .zone-icon .svg{animation:float 1.5s infinite}
+.fileprogress i{transition:width .12s linear}
+#cancelPair{margin:7px auto 0;padding:6px 14px;color:var(--accent);display:flex;font-size:13px}
+#joinLabel,#waitLabel{display:flex;align-items:center;gap:7px;justify-content:center}
+.buddy{animation:float 3s ease-in-out infinite}
+.wing,.eyes{transform-box:fill-box;transform-origin:right center;animation:flap .72s ease-in-out alternate infinite}
+.eyes{animation:blink 5s infinite;transform-origin:center}
+.glint,.working .status-dot,.pulse-inline i{animation:shine 1.6s ease-in-out alternate infinite}
+.late{animation-delay:-1.3s}
+.breeze{animation:drift 14s ease-in-out alternate infinite}
+.pair-content,.share,.transfer,.toast,.activity-inner,.devicebar,.code-digits span{animation:arrive .27s ease-out both}
+@keyframes arrive{from{opacity:0;transform:translateY(6px)}}
+@keyframes float{50%{transform:translateY(-5px)}}
+@keyframes flap{from{transform:rotate(-17deg)}to{transform:rotate(19deg)}}
+@keyframes blink{0%,45%,49%,100%{transform:scaleY(1)}47%{transform:scaleY(.08)}}
+@keyframes shine{to{opacity:.24}}
+@keyframes drift{from{transform:translateX(-9px)}to{transform:translateX(11px)}}
+@keyframes travel{to{left:calc(100% - 8px)}}
+@media(max-width:380px){.brand{font-size:18px}.pair-tabs button{font-size:13px}.status{max-width:100px}.footer{font-size:10px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 </style></head><body>
 <svg width="0" height="0" aria-hidden="true" style="position:absolute;overflow:hidden"><defs>
 <symbol id="i-send" viewBox="0 0 24 24"><path d="m21 3-7.7 18-3.4-7.9L2 9.7 21 3ZM21 3 9.9 13.1"/></symbol>
@@ -123,26 +177,43 @@ details[open]>summary .chev{transform:rotate(-90deg)}
 </defs></svg>
 <div class="app"><header class="topbar"><div class="brand"><span class="brand-mark"> <svg class="svg"><use href="#i-send"/></svg></span>DropShare</div><span id="connectionStatus" class="status" role="status"><span class="status-dot"></span><span id="statusText">Not connected</span></span><button id="themeBtn" aria-label="Toggle color theme"></button></header>
 <main class="card maincard">
-<svg class="flight" viewBox="0 0 436 128" aria-hidden="true">
-<circle cx="259" cy="61" r="43" fill="#ffdf89"/>
-<path fill="var(--soft)" d="M0 68Q30 40 58 69Q76 63 85 80H0M436 47Q402 34 384 62Q352 52 337 77H436"/>
-<g fill="none" stroke-linecap="round" stroke-width="2">
-<path d="M-4 99C61 126 157 70 127 55S93 120 194 80" stroke="var(--accent)" stroke-dasharray="4 6"/>
-<path d="M92 32v10m-5-5h10m229 48v12m-6-6h12" stroke="#ff8951"/>
-<path d="M160 27v6m-3-3h6m185 5v8m-4-4h8" stroke="var(--accent)"/>
-</g>
-<g stroke="#193e37" stroke-width="2.4" stroke-linejoin="round">
-<path d="M171 57L284 25 248 106 216 82 199 98 201 70Z" fill="#ff7747"/>
-<path d="M171 57L284 25 201 70Z" fill="#ffa575"/>
-<path d="M201 70L284 25 211 78 199 98Z" fill="#fff6de"/>
-<path d="M199 98L211 78 217 82Z" fill="#193e37"/>
+<svg class="flight" viewBox="0 0 224 80" shape-rendering="crispEdges" aria-hidden="true">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#5446c7"/><stop offset=".48" stop-color="#b083ec"/><stop offset=".84" stop-color="#ffa59c"/><stop offset="1" stop-color="#ffe499"/></linearGradient>
+ <g id="star" fill="#fff5bc"><path d="M0-3h1v3h2v1H1v3H0V1h-2V0h2z"/></g>
+ <path id="cloud" d="M0 0h4v-3h5v-3h4v-3h9v3h4v3h3v1h6v2z"/>
+ <path id="fir" d="M0 0v-4h-5v-2h2v-3h-1v-1h2v-3h-1v-2h2v-3h1v-4h1v4h1v3h2v2H3v3h2v1H4v3h2v2H1v4z"/>
+ <g id="wing"><path fill="#322454" d="M0 0h-6v-2h-5v-2h-6v7h2v3h2v4h3v3h5v2h5z"/><path fill="white" d="M0 2h-7V0h-5v-2h-3v4h2v2h4v2h-2v2h3v2h4v2h4z"/></g>
+</defs>
+<path fill="url(#sky)" d="M0 0h224v80H0z"/>
+<g fill="#ffefda"><path d="M9 15h1v1H9zM52 25h1v1h-1zM76 10h1v1h-1zM131 8h1v1h-1zM151 20h1v1h-1zM211 26h1v1h-1zM185 7h1v1h-1zM35 10h1v1h-1zM103 12h1v1h-1z"/></g>
+<g class="glint"><use href="#star" x="23" y="23"/><use href="#star" x="137" y="49"/><use href="#star" x="163" y="13"/></g>
+<g class="glint late"><use href="#star" x="64" y="16"/><use href="#star" x="83" y="42"/><use href="#star" x="204" y="12"/></g>
+<circle cx="174" cy="49" r="16" fill="#ffdf9b"/>
+<path fill="#ffa3a5" d="M156 49h36v1h-36zM156 53h36v2h-36zM156 58h36v3h-36z"/>
+<g class="breeze" fill="#ffc5cb"><use href="#cloud" x="32" y="42"/><use href="#cloud" x="193" y="38"/><use href="#cloud" x="-12" y="34"/></g>
+<path fill="#8564c8" d="M0 47h18v5h9v4h18v5h10v-4h8v-4h9v-4h7v4h6v4h8v4h8v5h30v-5h11v-4h7v-3h8v3h7v4h13v-5h11v-6h9v-5h9v-4h18v39H0z"/>
+<path fill="#513d99" d="M0 43h10v4h6v4h5v3h9v4h12v5h8v4h14v4h10v2h85v-4h10v-4h9v-5h9v-3h8v-3h10v-5h11v-5h8v36H0z"/>
+<path fill="#ffbaa7" d="M68 68h96v12H68z"/><path fill="#c989cb" d="M85 70h33v1H85zM136 71h20v1h-20zM93 75h51v1H93zM122 69h10v1h-10z"/>
+<g fill="#302657"><path d="M0 56h12v4h15v5h13v3h18v3h12v3h18v3h14v3H0zM224 54h-12v7h-10v3h-8v4h-12v2h-12v4h-17v3h-14v3h85z"/>
+<use href="#fir" x="8" y="60"/><use href="#fir" x="20" y="66"/><use href="#fir" x="41" y="73"/><use href="#fir" x="213" y="62"/><use href="#fir" x="201" y="67"/><use href="#fir" x="178" y="76"/></g>
+<g class="buddy">
+<g transform="translate(96 32)"><use class="wing" href="#wing"/></g><g transform="translate(128 32) scale(-1 1)"><use class="wing" href="#wing"/></g>
+<path fill="#322454" d="M94 26h2v-2h13v2h3v2h16v2h2v20h-2v2H96v-2h-2z"/>
+<path fill="#ff925b" d="M96 26h12v2h3v2h17v20H96z"/>
+<path fill="#fffbea" d="M99 31h26v7H99z"/>
+<path fill="#322454" d="M96 32h32v2H96z"/>
+<path fill="#ffdb63" d="M96 34h32v14H96z"/>
+<path fill="#fff2a6" d="M96 34h32v2H96z"/>
+<path class="eyes" fill="#322454" d="M103 38h3v5h-3zM118 38h3v5h-3z"/>
+<path fill="#322454" d="M109 42h2v2h2v-2h2v2h-1v2h-4v-2h-1z"/><path fill="#ff9472" d="M100 43h4v2h-4zM120 43h4v2h-4z"/>
 </g></svg>
 <div class="section-label"><h2 id="sectionTitle">Online sharing</h2><span class="mini" id="queueBadge"></span></div>
 <div class="devicebar" id="network"><div class="device" aria-label="This device"><span class="device-icon" id="localIcon"><svg class="svg"><use href="#i-monitor"/></svg></span><span class="device-info"><strong id="myName">This device</strong><small>You</small></span></div><span class="wire" aria-hidden="true"></span><div class="device remote waiting" id="remoteDevice"><span class="device-icon" id="remoteIcon"><svg class="svg"><use href="#i-monitor"/></svg></span><span class="device-info"><strong id="remoteName">Other device</strong><small id="remoteHint">Not connected</small></span></div></div>
-<div id="pairingControls"><div class="pair-tabs" id="pairTabs"><button class="active" type="button" aria-pressed="true" data-tab="host">Create code</button><button type="button" aria-pressed="false" data-tab="join">Enter a code</button></div>
-<div id="hostPane" class="pair-content"><p class="helper">Get a code to share with your other device.</p><div hidden id="hostCode" class="code-digits" aria-live="polite"><span>–</span><span>–</span><span>–</span><span>–</span><span>–</span><span>–</span></div><div class="pair-actions"><button class="btn" id="createBtn">Generate code <svg class="svg"><use href="#i-arrow-right"/></svg></button><button id="copyCodeBtn" class="btn secondary" hidden><svg class="svg"><use href="#i-copy"/></svg> Copy</button><button id="copyLinkBtn" class="btn secondary" hidden>Invite link</button><button id="shareCodeBtn" class="btn secondary" hidden><svg class="svg"><use href="#i-send"/></svg> Share code</button></div><div id="waitLabel" class="pulse-inline" hidden><i></i>Waiting for another device…</div></div>
+<div id="pairingControls"><div class="pair-tabs" id="pairTabs"><button class="active" type="button" aria-pressed="true" data-tab="host"><svg class="svg"><use href="#i-zap"/></svg>My code</button><button type="button" aria-pressed="false" data-tab="join"><svg class="svg"><use href="#i-link"/></svg>Enter code</button></div>
+<div id="hostPane" class="pair-content"><p class="helper">Use one code to send and receive files.</p><div hidden id="hostCode" class="code-digits" aria-live="polite"><span>–</span><span>–</span><span>–</span><span>–</span><span>–</span><span>–</span></div><div class="pair-actions"><button class="btn" id="createBtn">Create a code <svg class="svg"><use href="#i-arrow-right"/></svg></button><button id="copyCodeBtn" class="btn secondary" hidden><svg class="svg"><use href="#i-copy"/></svg> Copy</button><button id="copyLinkBtn" class="btn secondary" hidden>Invite link</button><button id="shareCodeBtn" class="btn secondary" hidden><svg class="svg"><use href="#i-send"/></svg> Share code</button></div><div id="waitLabel" class="pulse-inline" hidden><i></i>Waiting for another device…</div></div>
 <div id="joinPane" class="pair-content" hidden><p class="helper">Type the six-digit code</p><div id="joinCode" class="code-digits"></div><button class="btn" id="joinBtn">Connect</button><div id="joinLabel" class="pulse-inline" hidden><i></i>Connecting automatically…</div></div>
-<div id="errorMsg" class="error-text" role="alert"></div><p class="connect-note">Keep both devices online with DropShare open.</p></div>
+<button id="cancelPair" hidden>Cancel pairing</button><div id="errorMsg" class="error-text" role="alert"></div><p class="connect-note">No account needed. Keep both devices online.</p></div>
 <div id="connectedControls" hidden><div class="connected-strip"><svg class="svg"><use href="#i-check"/></svg><div><strong>Ready to share</strong><small id="routeDetail">Connected securely</small></div><button class="btn small" id="disconnectBtn">Disconnect</button></div></div>
 <div class="share" id="shareSection" hidden><div id="dropzone" role="button" tabindex="0" aria-label="Choose files" class="zone"><span class="zone-icon"><svg class="svg"><use href="#i-upload"/></svg></span><span><strong>Choose files or drop them here</strong><small>Photos, videos, documents, any file</small></span></div><input type="file" id="filePicker" multiple hidden><div class="share-foot"><span id="dropHint" class="placeholder">Drop files here</span><button class="btn small secondary" id="browseBtn"><svg class="svg"><use href="#i-file"/></svg> Choose files</button></div><div class="text-send"><input id="messageInput" type="text" maxlength="20000" aria-label="Message" placeholder="Send a message or link…"><button class="btn" id="messageSend"><svg class="svg"><use href="#i-send"/></svg> Send</button></div></div>
 <button id="offlineEntry" class="offline-entry" type="button" hidden>
@@ -151,7 +222,7 @@ details[open]>summary .chev{transform:rotate(-90deg)}
 <span class="offline-arrow" aria-hidden="true">›</span></button>
 </main>
 <details class="activity card" id="activityBox"><summary><span class="left"><svg class="svg"><use href="#i-file"/></svg>Activity</span><span class="count" id="activityCount"></span><svg class="svg chev"><use href="#i-arrow-right"/></svg></summary><div class="activity-inner"><div class="activity-head"><div class="list-filters" id="filterTabs"><button class="active" data-filter="all">All</button><button data-filter="files">Files</button><button data-filter="messages">Messages</button></div><button id="clearBtn" class="btn ghost small">Clear done</button></div><div id="transferList" class="transfer-list"><div class="empty"><strong>No activity yet</strong>Files and messages appear here.</div></div><div class="android-quick" id="androidQuick"><span><strong>Received files</strong><br><small>Saved in Downloads / DropShare</small></span><button class="btn secondary small" type="button" id="openDownloadsBtn"><svg class="svg"><use href="#i-download"/></svg> Open</button></div><div class="statsline" style="margin-top:7px"><span id="metricCount">0</span> sent/received · <span id="metricBytes">0 B</span> · <span id="metricSpeed">—</span></div><details class="extras"><summary><svg class="svg"><use href="#i-zap"/></svg> Options</summary><label><input type="checkbox" id="autoDownload"> Automatically save received files</label><p>Paste screenshots with Ctrl/⌘ + V while connected. Auto-save depends on browser settings.</p></details></div></details>
-<footer class="footer"><span>Encrypted device-to-device sharing</span><button id="reloadBtn">Restart</button></footer>
+<footer class="footer"><span><svg class="svg"><use href="#i-shield"/></svg>Encrypted device-to-device sharing</span><button id="reloadBtn">Restart</button></footer>
 <div hidden aria-hidden="true"><span id="footerStatus"></span><span id="overviewHint"></span><span id="connectionRoute"></span></div>
 </div><div class="toast-stack" id="toasts" aria-live="polite"></div>
 <script async src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script><script>'use strict';
@@ -191,7 +262,10 @@ let remoteChunkLimit=16<<10;
 let peer=null,conn=null,dc=null,currentCode='',joining=false,connected=false;
 let incoming=null, currentJob=null, working=false, filter='all', completedCount=0, completedBytes=0, activeRate=0;
 let outbound=[],entries=[],ackWaiters=new Map();
-function setStatus(text,cls=''){const el=$('#connectionStatus');el.className='status '+cls;$('#statusText').textContent=text;$('#footerStatus').textContent=text;}
+function setStatus(text,cls=''){
+ $('#cancelPair').hidden=!role||connected;
+ joinCells.forEach(el=>el.readOnly=joining);
+ const el=$('#connectionStatus');el.className='status '+cls;$('#statusText').textContent=text;$('#footerStatus').textContent=text;}
 function updateMetrics(){
  const q=outbound.filter(j=>['queued','sending','paused'].includes(j.state)).length;
  $('#queueBadge').textContent=q?`${q} queued`:'';
@@ -202,6 +276,7 @@ function updateMetrics(){
 }
 function setConnected(on){
   $('#sectionTitle').textContent=on?'Share files':'Connect devices';
+  if(on)$('#routeDetail').textContent='Connected securely';
   if(window.AndroidBridge)try{AndroidBridge.setKeepAwake(!!on)}catch{}
  $('.flight').toggleAttribute('hidden',on);
  connected=on;
@@ -217,15 +292,18 @@ function setConnected(on){
  if(!on){$('#network').classList.remove('sending','receiving');activeRate=0;updateMetrics();}
 }
 function showRemote(n,kind){$('#remoteName').textContent=n||'Connected device';$('#remoteIcon').innerHTML=ico(kind==='phone'?'phone':'monitor');$('#remoteHint').textContent=connected?'Connected device':'No device linked';}
-function showTab(tab){ $$('#pairTabs button').forEach(b=>{b.classList.toggle('active',b.dataset.tab===tab);b.setAttribute('aria-pressed',String(b.dataset.tab===tab));});$('#hostPane').hidden=tab!=='host';$('#joinPane').hidden=tab!=='join';fail('');if(tab==='join')joinCells[0]?.focus(); }
+function showTab(tab){
+ $('#pairTabs').classList.toggle('join',tab==='join');
+  $$('#pairTabs button').forEach(b=>{b.classList.toggle('active',b.dataset.tab===tab);b.setAttribute('aria-pressed',String(b.dataset.tab===tab));});$('#hostPane').hidden=tab!=='host';$('#joinPane').hidden=tab!=='join';fail('');if(tab==='join'&&!joining)joinCells[0]?.focus(); }
 $('#pairTabs').onclick=e=>{const b=e.target.closest('button');if(b&&!b.classList.contains('active')){
  if(role&&!connected)manualDisconnect();
  showTab(b.dataset.tab);
 }};
 let hostCells=$$('#hostCode span');
+hostCells.forEach((el,i)=>el.style.animationDelay=i*40+'ms');
 function showCode(code){
  $('#hostCode').hidden=!code;
- $('#hostPane .helper').textContent=code?'Enter this code on your other device.':'Get a code to share with your other device.';
+ $('#hostPane .helper').textContent=code?'Enter this code on your other device.':'Use one code to send and receive files.';
  hostCells.forEach((s,i)=>{s.textContent=code?.[i]||'–';s.classList.toggle('filled',!!code)});$('#shareCodeBtn').hidden=!code||!window.AndroidBridge;}
 const joinCells=Array.from({length:6},(_,i)=>{const e=document.createElement('input');e.inputMode='numeric';e.autocomplete='one-time-code';e.maxLength=1;e.setAttribute('aria-label','Code digit '+(i+1));e.addEventListener('input',()=>{e.value=e.value.replace(/\D/g,'').slice(-1);if(e.value&&i<5)joinCells[i+1].focus();if(joinCells.every(x=>x.value))joinDevices();});e.addEventListener('keydown',ev=>{if(ev.key==='Backspace'&&!e.value&&i)joinCells[i-1].focus();});e.addEventListener('paste',ev=>{const t=(ev.clipboardData?.getData('text')||'').replace(/\D/g,'').slice(0,6);if(t){ev.preventDefault();joinCells.forEach((c,k)=>c.value=t[k]||'');if(t.length===6)joinDevices();else joinCells[t.length].focus();}});$('#joinCode').append(e);return e;});
 function linkAvailable(){return /^https?:$/.test(location.protocol);}
@@ -236,32 +314,40 @@ const PEER_OPTS={serialization:'raw',reliable:true};
 const peerId=code=>'dsl-'+code;
 let role=null,roomCode='',manualStop=false,retryTimer=null,retryAttempt=0,heartbeatTimer=null,iceTimer=null,signalTimer=null;
 const peerReady=p=>p&&!p.destroyed&&p.open&&!p.disconnected;
-function clearSessionTimers(){clearTimeout(retryTimer);retryTimer=null;clearTimeout(iceTimer);iceTimer=null;clearTimeout(signalTimer);signalTimer=null;clearInterval(heartbeatTimer);heartbeatTimer=null;}
+function clearSessionTimers(){clearProbe();clearTimeout(signalWatch);clearTimeout(attemptTimer);clearTimeout(retryTimer);retryTimer=null;clearTimeout(iceTimer);iceTimer=null;clearTimeout(signalTimer);signalTimer=null;clearInterval(heartbeatTimer);heartbeatTimer=null;}
 function disconnectSockets(){const oldConn=conn,oldPeer=peer;conn=null;dc=null;peer=null;try{oldConn?.close()}catch{}try{oldPeer?.destroy()}catch{}}
 function checkPeerJs(){if(typeof Peer!=='function'){fail('The connection library did not load. Check your internet.');return false;}return true;}
 function setWaitingUI(){
   setConnected(false);
   $('#pairingControls').hidden=false;
   $('#connectedControls').hidden=true;
+  joining=role==='join';
   if(role==='host'&&roomCode){showTab('host');showCode(roomCode);$('#createBtn').hidden=true;$('#copyCodeBtn').hidden=false;$('#copyLinkBtn').hidden=!linkAvailable();$('#waitLabel').hidden=false;}
   else if(role==='join'&&roomCode){showTab('join');joinCells.forEach((el,i)=>el.value=roomCode[i]);$('#joinLabel').hidden=false;$('#joinBtn').disabled=true;}
   $('#connectionRoute').textContent='Waiting for a connection';
 }
 function bindSignal(p){
-  p.on('disconnected',()=>{if(peer!==p||manualStop)return;repairSignal(p);});
-  p.on('close',()=>{if(peer!==p||manualStop)return;if(!connected)scheduleRetry(600);else setStatus('Connected · restoring service','connected');});
+  clearTimeout(signalWatch);
+  signalWatch=setTimeout(()=>{
+    if(peer!==p||manualStop||peerReady(p)||connected||conn)return;
+    peer=null;try{p.destroy();}catch{}scheduleRetry();
+  },16000);
+  p.on('open',()=>{
+    if(peer!==p)return;
+    clearTimeout(signalWatch);clearTimeout(signalTimer);signalTimer=null;
+  });
+  p.on('disconnected',()=>{if(peer===p&&!manualStop)repairSignal(p);});
+  p.on('close',()=>{if(peer===p&&!manualStop&&!connected)scheduleRetry(600);});
 }
 function repairSignal(p){
-  if(peer!==p||manualStop)return;
-  if(!p.destroyed&&p.disconnected){try{p.reconnect()}catch{}}
-  clearTimeout(signalTimer);
+  if(peer!==p||manualStop||signalTimer)return;
   signalTimer=setTimeout(()=>{
+    signalTimer=null;
     if(peer!==p||manualStop||peerReady(p))return;
-    if(conn?.open){ // Preserve an already-established WebRTC channel; signaling can recover separately.
-      try{if(p.disconnected&&!p.destroyed)p.reconnect()}catch{}
-      signalTimer=setTimeout(()=>repairSignal(p),9000);
-    } else scheduleRetry(300);
-  },8000);
+    if(connected||conn){repairSignal(p);return;}
+    peer=null;try{p.destroy();}catch{}scheduleRetry();
+  },9000);
+  if(!p.destroyed&&p.disconnected){try{p.reconnect();}catch{}}
 }
 function openHostPeer(){
   if(manualStop||role!=='host'||!roomCode||!checkPeerJs())return;
@@ -270,11 +356,17 @@ function openHostPeer(){
   if(peer&&!peer.destroyed&&!peer.disconnected&&peer.open)return;
   const p=new Peer(peerId(roomCode));peer=p;bindSignal(p);
   p.on('open',()=>{if(peer!==p||manualStop)return;retryAttempt=0;clearTimeout(retryTimer);retryTimer=null;showCode(roomCode);$('#createBtn').hidden=true;$('#createBtn').disabled=false;$('#copyCodeBtn').hidden=false;$('#copyLinkBtn').hidden=!linkAvailable();$('#waitLabel').hidden=false;if(!connected)setStatus('Waiting for device','working');});
-  p.on('connection',c=>{if(peer!==p||manualStop){c.close();return;}if(conn&&conn.open){c.close();return;}attach(c);});
+  p.on('connection',c=>{if(peer!==p||manualStop){c.close();return;}if(conn){c.close();if(connected)checkLink();return;}attach(c);});
   p.on('error',e=>{
     if(peer!==p||manualStop)return;
     if(e.type==='unavailable-id'){ // Fixed room code may still be held by a stale server session.
-      if(!connected){peer=null;try{p.destroy()}catch{};scheduleRetry(3500);}return;
+      if(!connected){
+        peer=null;try{p.destroy()}catch{}
+        if(!hostCells[0].classList.contains('filled')){
+          roomCode=currentCode=String(Math.floor(100000+Math.random()*900000));
+          openHostPeer();
+        }else scheduleRetry(3500);
+      }return;
     }
     if(!connected){setStatus('Reconnecting…','working');scheduleRetry();}
     if(p.disconnected)repairSignal(p);
@@ -283,7 +375,7 @@ function openHostPeer(){
 function host(){
   if(!checkPeerJs())return;manualStop=true;clearSessionTimers();disconnectSockets();
   role='host';roomCode=String(Math.floor(100000+Math.random()*900000));currentCode=roomCode;manualStop=false;joining=false;retryAttempt=0;
-  showTab('host');showCode(roomCode);$('#createBtn').disabled=true;$('#createBtn').hidden=false;$('#waitLabel').hidden=false;setStatus('Creating code…','working');openHostPeer();
+  showTab('host');showCode('');$('#createBtn').disabled=true;$('#createBtn').hidden=false;$('#waitLabel').hidden=false;setStatus('Creating code…','working');openHostPeer();
 }
 $('#createBtn').onclick=host;
 function createJoinPeer(){
@@ -292,17 +384,16 @@ function createJoinPeer(){
   if(peer&&!peer.destroyed&&peer.disconnected){repairSignal(peer);return;}
   const p=new Peer();peer=p;bindSignal(p);
   p.on('open',()=>{if(peer!==p||manualStop)return;connectToHost();});
-  p.on('error',e=>{if(peer!==p||manualStop)return;if(e.type==='peer-unavailable')setStatus('Looking for device…','working');if(p.disconnected)repairSignal(p);scheduleRetry();});
+  p.on('error',e=>{if(peer!==p||manualStop||connected)return;
+    if(p.disconnected)repairSignal(p);
+    if(conn&&e.type==='peer-unavailable')onConnectionLost(conn);
+    else scheduleRetry();});
 }
 function connectToHost(){
   if(manualStop||role!=='join'||connected||!peerReady(peer))return;
-  if(conn&&conn.open)return;
-  const old=conn;conn=null;dc=null;try{old?.close()}catch{}
-  try{const c=peer.connect(peerId(roomCode),PEER_OPTS);attach(c);
-    // A failed connection may never emit close on restrictive networks.
-    const timeout=setTimeout(()=>{if(conn===c&&!c.open&&!manualStop){try{c.close()}catch{};onConnectionLost(c);}},13000);
-    c.on('open',()=>clearTimeout(timeout));c.on('close',()=>clearTimeout(timeout));
-  }catch{scheduleRetry();}
+  if(conn)return;
+  try{attach(peer.connect(peerId(roomCode),PEER_OPTS));}
+  catch{scheduleRetry();}
 }
 function joinDevices(){
   if(joining||connected)return;
@@ -313,21 +404,20 @@ function joinDevices(){
 }
 $('#joinBtn').onclick=joinDevices;
 function scheduleRetry(delay){
-  if(manualStop||!role||connected||retryTimer)return;
-  const ms=delay??Math.min(12000,1000*Math.pow(1.65,Math.min(7,retryAttempt++)));
+  if(manualStop||!role||connected||retryTimer||conn)return;
+  const ms=delay??Math.min(10000,800*Math.pow(1.6,Math.min(7,retryAttempt++)));
   setWaitingUI();setStatus('Reconnecting…','working');
-  retryTimer=setTimeout(()=>{retryTimer=null;if(manualStop||connected||!role)return;
+  retryTimer=setTimeout(()=>{
+    retryTimer=null;
+    if(manualStop||connected||!role||conn||!navigator.onLine)return;
+    if(peer?.destroyed)peer=null;
+    if(peer?.disconnected){repairSignal(peer);return;}
+    if(peer&&!peerReady(peer))return; // bindSignal owns the opening timeout.
     if(role==='host'){
-      if(peer&&peer.disconnected&&!peer.destroyed){repairSignal(peer);scheduleRetry(8500);}
-      else if(peer&&peer.destroyed){peer=null;openHostPeer();scheduleRetry(8500);}
-      else if(!peer){openHostPeer();scheduleRetry(8500);}
-      else if(!peer.open){const p=peer;peer=null;try{p.destroy()}catch{};openHostPeer();scheduleRetry(8500);}
-    }else{
-      if(peerReady(peer))connectToHost();
-      else if(peer&&peer.disconnected&&!peer.destroyed){repairSignal(peer);}
-      else {const p=peer;peer=null;try{p?.destroy()}catch{};createJoinPeer();}
-      scheduleRetry();
-    }
+      if(!peer)openHostPeer();
+      else setStatus('Waiting for device','working');
+    }else if(peer)connectToHost();
+    else createJoinPeer();
   },ms);
 }
 function chunkSize(){const n=conn?.peerConnection?.sctp?.maxMessageSize;return Math.max(1024,Math.min(localChunkLimit,remoteChunkLimit,Number.isFinite(n)&&n>0?n:MAX_CHUNK));}
@@ -342,11 +432,17 @@ async function readSlab(file, offset){
 async function route(c){try{const pc=c.peerConnection;if(!pc?.getStats)return;const rpt=await pc.getStats();let pair=null;for(const s of rpt.values())if(s.type==='transport'&&s.selectedCandidatePairId)pair=rpt.get(s.selectedCandidatePairId);if(!pair)for(const s of rpt.values())if(s.type==='candidate-pair'&&s.state==='succeeded'&&(s.nominated||s.selected)){pair=s;break;}if(!pair||conn!==c||!connected)return;const a=rpt.get(pair.localCandidateId),b=rpt.get(pair.remoteCandidateId);if(!a?.candidateType||!b?.candidateType)return;const relayed=a.candidateType==='relay'||b.candidateType==='relay';const msg=relayed?'Relay · connection may be slower':'Direct device connection';$('#routeDetail').textContent=msg;$('#connectionRoute').textContent=msg;setStatus(relayed?'Connected · Relay':'Connected','connected');}catch{}}
 function attach(c){
   if(manualStop){try{c.close()}catch{}return;}
+  if(!c){scheduleRetry();return;}
   conn=c;
+  clearTimeout(attemptTimer);
+  attemptTimer=setTimeout(()=>{if(conn===c&&!connected)onConnectionLost(c);},18000);
   c.on('open',()=>{
     if(conn!==c||manualStop)return;
     clearTimeout(retryTimer);retryTimer=null;retryAttempt=0;clearTimeout(iceTimer);iceTimer=null;
-    dc=c.dataChannel;dc.binaryType='arraybuffer';dc.bufferedAmountLowThreshold=BUFFER_LOW;
+    clearTimeout(attemptTimer);
+    dc=c.dataChannel;
+    dc.addEventListener('close',()=>onConnectionLost(c));
+    dc.binaryType='arraybuffer';dc.bufferedAmountLowThreshold=BUFFER_LOW;
     remoteChunkLimit=16<<10;joining=false;$('#joinLabel').hidden=true;$('#joinBtn').disabled=false;$('#waitLabel').hidden=true;
     setConnected(true);setStatus('Connected','connected');$('#remoteHint').textContent='Connected device';
     sendCtl({t:'hello',name:me.name,kind:me.kind,maxChunk:localChunkLimit,version:3});
@@ -357,22 +453,24 @@ function attach(c){
       const state=pc.connectionState||pc.iceConnectionState;
       if(state==='failed'||state==='closed'){onConnectionLost(c);return;}
       if(state==='disconnected'){
-        if(!iceTimer)iceTimer=setTimeout(()=>{iceTimer=null;if(conn===c&&(pc.connectionState==='disconnected'||pc.iceConnectionState==='disconnected'))onConnectionLost(c);},12000);
+        if(!iceTimer)iceTimer=setTimeout(()=>{iceTimer=null;if(conn===c&&(pc.connectionState==='disconnected'||pc.iceConnectionState==='disconnected'))onConnectionLost(c);},30000);
       } else {clearTimeout(iceTimer);iceTimer=null;}
     };
     pc.addEventListener?.('connectionstatechange',watch);pc.addEventListener?.('iceconnectionstatechange',watch);
   }
     toast('Connected');setTimeout(()=>route(c),1200);pump();
   });
-  c.on('data',d=>{if(conn===c)onData(d);});
+  c.on('data',d=>{if(conn===c){if(probeTimer)clearProbe();onData(d);}});
   c.on('close',()=>onConnectionLost(c));
-  c.on('error',()=>{if(conn===c&&!connected)onConnectionLost(c);});
+  c.on('error',()=>{if(conn===c&&(!connected||dc?.readyState!=='open'))onConnectionLost(c);});
 }
 function markTransfersInterrupted(){
   for(const [key,w] of ackWaiters){clearTimeout(w.timer);w.reject(Error('Device disconnected'));}ackWaiters.clear();
   if(incoming){incoming.entry.bad('Connection lost · resend file');incoming=null;}
   for(const j of outbound){
-    if(j.state==='sending'||j.state==='paused'){
+    if(j.state==='queued'&&!manualStop){
+      j.state='failed';j.entry.bad('Connection lost · retry when ready');jobButtons(j);
+    }else if(j.state==='sending'||j.state==='paused'){
       j.paused=false;j.cancelled=true;j.state='failed';j.entry.bad('Connection interrupted · retry after reconnection');jobButtons(j);
     }
   }
@@ -381,12 +479,20 @@ function markTransfersInterrupted(){
 function onConnectionLost(c){
   if(conn!==c||manualStop)return;
   const wasConnected=connected;
+  clearTimeout(attemptTimer);clearProbe();
+  if(wasConnected){
+    // Re-register the same room after a genuine loss, even if the socket looks open.
+    clearTimeout(signalTimer);signalTimer=null;
+    clearTimeout(signalWatch);
+    const stalePeer=peer;peer=null;conn=null;
+    try{stalePeer?.destroy();}catch{}
+  }
   conn=null;dc=null;clearInterval(heartbeatTimer);heartbeatTimer=null;clearTimeout(iceTimer);iceTimer=null;
   try{c.close()}catch{}
   markTransfersInterrupted();setWaitingUI();setStatus('Reconnecting…','working');
   $('#remoteHint').textContent='Reconnecting';
   if(wasConnected)toast('Connection lost · attempting to reconnect',true);
-  scheduleRetry(700);
+  scheduleRetry(wasConnected?700:undefined);
 }
 function manualDisconnect(){
   manualStop=true;clearSessionTimers();disconnectSockets();markTransfersInterrupted();
@@ -395,15 +501,92 @@ function manualDisconnect(){
   setConnected(false);setStatus('Not connected');$('#remoteName').textContent='Other device';$('#remoteHint').textContent='Not connected';
   $('#pairingControls').hidden=false;$('#createBtn').hidden=false;$('#createBtn').disabled=false;$('#copyCodeBtn').hidden=true;$('#copyLinkBtn').hidden=true;
   $('#waitLabel').hidden=true;$('#joinLabel').hidden=true;$('#joinBtn').disabled=false;showCode('');
+  rememberPair();
+  joinCells.forEach(el=>el.value='');
   manualStop=false;
 }
+$('#cancelPair').onclick=()=>{manualDisconnect();fail('');};
 $('#disconnectBtn').onclick=()=>{
   if(connected&&outbound.some(x=>['queued','sending','paused'].includes(x.state))&&!confirm('Disconnect and stop unfinished transfers?'))return;
   manualDisconnect();toast('Disconnected');
 };
 $('#reloadBtn').onclick=()=>{if(connected&&outbound.some(x=>['queued','sending','paused'].includes(x.state))&&!confirm('Restart and stop transfers?'))return;location.reload();};
-window.addEventListener('online',()=>{if(!manualStop&&role&&!connected)scheduleRetry(250);else if(peer?.disconnected)repairSignal(peer);});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&role&&!manualStop){if(!connected)scheduleRetry(200);if(peer?.disconnected)repairSignal(peer);}});
+// A tab can return with a live data channel and a dead signaling socket.
+// Keep the channel until WebRTC fails or a foreground probe goes unanswered.
+let hiddenAt=0, probeTimer=null, attemptTimer=null, signalWatch=null;
+const sessionKey='dropshare:foreground';
+function rememberPair(){
+  try{
+    if(!role||manualStop)sessionStorage.removeItem(sessionKey);
+    else sessionStorage.setItem(sessionKey,JSON.stringify({role,roomCode,time:Date.now()}));
+  }catch{}
+}
+function clearProbe(){
+  clearTimeout(probeTimer);probeTimer=null;
+  if(connected&&$('#statusText').textContent==='Checking link…')setStatus('Connected','connected');
+}
+function checkLink(){
+  if(!role||manualStop||document.hidden||!navigator.onLine)return;
+  const c=conn;
+  if(!connected){
+    if(!c){clearTimeout(retryTimer);retryTimer=null;scheduleRetry(150);}
+    return;
+  }
+  if(!c||probeTimer)return;
+  const pc=c.peerConnection;
+  if(!c.open||dc?.readyState!=='open'||['closed','failed'].includes(pc?.connectionState)){
+    onConnectionLost(c);return;
+  }
+  if(peer?.disconnected)repairSignal(peer);
+  try{sendCtl({t:'ping',at:Date.now()});}catch{onConnectionLost(c);return;}
+  const before=dc.bufferedAmount;
+  probeTimer=setTimeout(()=>{
+    probeTimer=null;
+    if(document.hidden||conn!==c||!connected)return;
+    if(dc.bufferedAmount<before){checkLink();return;}
+    setStatus('Checking link…','working');
+    probeTimer=setTimeout(()=>{
+      probeTimer=null;
+      if(conn===c&&!document.hidden&&navigator.onLine)onConnectionLost(c);
+    },30000);
+    try{sendCtl({t:'ping',at:Date.now()});}catch{onConnectionLost(c);}
+  },6000);
+}
+function background(){
+  hiddenAt=Date.now();clearProbe();rememberPair();
+}
+function foreground(){
+  if(document.hidden||manualStop||!role)return;
+  const stale=hiddenAt&&Date.now()-hiddenAt>20000;
+  hiddenAt=0;
+  if(stale&&!connected&&!conn&&peerReady(peer)){
+    // A suspended WebSocket can still be reported as open.
+    const old=peer;peer=null;try{old.destroy();}catch{}
+  }
+  checkLink();
+}
+document.addEventListener('visibilitychange',()=>document.hidden?background():foreground());
+document.addEventListener('freeze',background);
+document.addEventListener('resume',foreground);
+window.addEventListener('pageshow',foreground);
+window.addEventListener('online',foreground);
+window.addEventListener('focus',foreground);
+window.addEventListener('pagehide',background);
+function restoreDiscardedTab(){
+  if(!document.wasDiscarded)return false;
+  try{
+    const saved=JSON.parse(sessionStorage.getItem(sessionKey));
+    if(!saved||Date.now()-saved.time>600000||!/^\d{6}$/.test(saved.roomCode)||
+       !['host','join'].includes(saved.role))return false;
+    role=saved.role;roomCode=saved.roomCode;
+    currentCode=role==='host'?roomCode:'';
+    joining=role==='join';
+    setWaitingUI();setStatus('Reconnecting…','working');
+    const resume=()=>{if(role&&!manualStop&&checkPeerJs())scheduleRetry(100);};
+    if(typeof Peer==='function')resume();else window.addEventListener('load',resume,{once:true});
+    return true;
+  }catch{return false;}
+}
 function addEntry(item){entries.unshift(item);$('#activityBox').open=true;renderFilter();updateMetrics();}
 function renderFilter(){let n=0;for(const en of entries){const show=filter==='all'||filter==='files'&&en.kind==='file'||filter==='messages'&&en.kind==='message';en.node.hidden=!show;if(show)n++;}const empty=$('#transferList .empty');if(empty)empty.remove();if(!n){const el=document.createElement('div');el.className='empty';el.innerHTML=`<div class="empty-graphic">${ico('file')}</div><strong>No ${filter==='all'?'transfers':filter} yet</strong><p>Items you send and receive will appear here.</p>`;$('#transferList').append(el);}else $('#transferList .empty')?.remove();}
 $('#filterTabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;filter=b.dataset.filter;$$('#filterTabs button').forEach(el=>el.classList.toggle('active',el===b));renderFilter();};
@@ -504,9 +687,11 @@ addEventListener('drop',e=>{e.preventDefault();document.body.classList.remove('d
 addEventListener('paste',e=>{if(!connected||e.target?.matches('input,textarea,[contenteditable]'))return;const list=Array.from(e.clipboardData?.files||[]);if(list.length){e.preventDefault();queueFiles(list);}});
 addEventListener('keydown',e=>{if(connected&&(e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='o'&&!e.target.matches('input,textarea')){e.preventDefault();$('#filePicker').click();}});
 document.addEventListener('click',e=>{const a=e.target.closest?.('a[target="_blank"]');if(a&&window.AndroidBridge&&/^https?:/.test(a.href)){e.preventDefault();AndroidBridge.openExternal(a.href);}},true);
-window.addEventListener('pagehide',()=>{for(const en of entries)if(en.objectUrl)URL.revokeObjectURL(en.objectUrl);});
+window.addEventListener('pagehide',e=>{if(e.persisted)return;for(const en of entries)if(en.objectUrl)URL.revokeObjectURL(en.objectUrl);});
 // Invite links work only when hosted on an http(s) site; a locally opened HTML file cannot be shared as a URL.
-const invitation=new URLSearchParams(location.search).get('join');if(/^\d{6}$/.test(invitation||'')){showTab('join');joinCells.forEach((el,i)=>el.value=invitation[i]);if(typeof Peer==='function')joinDevices();else window.addEventListener('load',joinDevices,{once:true});}
+const invitation=new URLSearchParams(location.search).get('join');if(!restoreDiscardedTab()&&/^\d{6}$/.test(invitation||'')){
+ try{const clean=new URL(location.href);clean.searchParams.delete('join');history.replaceState(null,'',clean);}catch{}
+ showTab('join');joinCells.forEach((el,i)=>el.value=invitation[i]);if(typeof Peer==='function')joinDevices();else window.addEventListener('load',()=>{if(!$('#joinPane').hidden&&!role)joinDevices();},{once:true});}
 setConnected(false);updateMetrics();
 
 

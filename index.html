@@ -196,7 +196,7 @@ button:active,.btn:not(.small,.secondary):active{transform:translateY(2px);box-s
 <p>This standalone beta installs separately from DropShare Mini. Future beta builds may require uninstalling this version first.</p>
 SHA-256<code>0ef0a60e3bab4be57236c56ba00808ea6e4c7e176e94230f01d09ffbcec09b1e</code></details></section>
 <main class="card maincard">
-<svg class="flight" viewBox="0 0 224 80" shape-rendering="crispEdges" aria-hidden="true">
+<button class="flight" type="button" aria-label="Play Pocket Flight"><svg viewBox="0 0 224 80" shape-rendering="crispEdges" aria-hidden="true">
 <defs>
  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#5446c7"/><stop offset=".48" stop-color="#b083ec"/><stop offset=".84" stop-color="#ffa59c"/><stop offset="1" stop-color="#ffe499"/></linearGradient>
  <g id="star" fill="#fff5bc"><path d="M0-3h1v3h2v1H1v3H0V1h-2V0h2z"/></g>
@@ -226,7 +226,7 @@ SHA-256<code>0ef0a60e3bab4be57236c56ba00808ea6e4c7e176e94230f01d09ffbcec09b1e</c
 <path fill="#fff2a6" d="M96 34h32v2H96z"/>
 <path class="eyes" fill="#322454" d="M103 38h3v5h-3zM118 38h3v5h-3z"/>
 <path fill="#322454" d="M109 42h2v2h2v-2h2v2h-1v2h-4v-2h-1z"/><path fill="#ff9472" d="M100 43h4v2h-4zM120 43h4v2h-4z"/>
-</g></svg>
+</g></svg><span>▶ PLAY</span></button>
 <div class="section-label"><h2 id="sectionTitle">Online sharing</h2><span class="mini" id="queueBadge"></span></div>
 <div class="devicebar" id="network"><div class="device" aria-label="This device"><span class="device-icon" id="localIcon"><svg class="svg"><use href="#i-monitor"/></svg></span><span class="device-info"><strong id="myName">This device</strong><small>You</small></span></div><span class="wire" aria-hidden="true"></span><div class="device remote waiting" id="remoteDevice"><span class="device-icon" id="remoteIcon"><svg class="svg"><use href="#i-monitor"/></svg></span><span class="device-info"><strong id="remoteName">Other device</strong><small id="remoteHint">Not connected</small></span></div></div>
 <div id="pairingControls"><div class="pair-tabs" id="pairTabs"><button class="active" type="button" aria-pressed="true" data-tab="host"><svg class="svg"><use href="#i-zap"/></svg>My code</button><button type="button" aria-pressed="false" data-tab="join"><svg class="svg"><use href="#i-link"/></svg>Enter code</button></div>
@@ -733,4 +733,124 @@ document.addEventListener('click',e=>{
 }, {passive:true});
 window.dropshareIsConnected=()=>connected;
 
-</script></body></html>
+</script><style>
+.flight{cursor:pointer;position:relative;padding:0;background:none;border-radius:0;overflow:hidden}
+.flight>svg{width:100%;display:block}
+.flight>span{position:absolute;bottom:8px;right:9px;background:#281d4a;color:#fff3b9;padding:6px 10px;border-radius:20px;font:bold 11px monospace;border:1px solid #ffe299}
+.flight:hover>span,.flight:focus-visible>span{background:#ffe277;color:#2b224a}
+#arcade{margin:auto;padding:0;width:min(94vw,620px);max-height:96dvh;background:#211837;color:#fff6e1;border:3px solid #211837;border-radius:22px;box-shadow:0 18px 90px #15072988;font:600 14px system-ui}
+#arcade::backdrop{background:#160e34bb;backdrop-filter:blur(5px)}
+#arcade .bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px}
+#arcade button{font:700 14px system-ui;color:inherit;background:#463568;padding:11px 15px;border-radius:13px;min-width:44px}
+#arcade button:hover{background:#694ab2}
+#arcade .go{background:#ffdc65;color:#271844;box-shadow:0 3px #ec905a}
+#arcade strong{font:bold 18px monospace;letter-spacing:1px;color:#ffe087}
+#arcade .field{position:relative;isolation:isolate;overflow:hidden;border-radius:15px;touch-action:none;cursor:crosshair}
+#arcade .field>svg{display:block;width:100%;max-height:56dvh}
+#arcade .hint{padding:4px 14px 13px;color:#dbceff;font-size:13px}
+#arcade .hud{font:700 13px monospace;color:#ffdd72;display:flex;justify-content:space-between;padding:0 14px 11px}
+#arcade .cover{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;gap:12px;background:#26163b95;text-align:center;padding:10px}
+#arcade h3{font:bold clamp(22px,6vw,40px) monospace;margin:0;letter-spacing:-1px;text-shadow:0 3px #26163b}
+#arcade .pad{display:flex;gap:8px}
+#arcade #hearts{color:#ffa5a1}
+</style>
+<dialog id="arcade" aria-label="Pocket Flight">
+<div class="bar"><strong>POCKET FLIGHT</strong><button id="exitArcade" aria-label="Close game">✕</button></div>
+<div class="hud"><span id="points"></span><span id="hearts"></span><span id="record"></span></div>
+<div class="field">
+<svg viewBox="0 0 360 240" preserveAspectRatio="none" aria-hidden="true">
+<svg width="360" height="240" viewBox="0 0 224 80" preserveAspectRatio="xMidYMid slice" id="horizon"></svg>
+<path d="M0 80H360M0 160H360" stroke="#fff" opacity=".4" stroke-dasharray="5 5"/>
+<g id="skyItems"></g>
+<g id="pilot"><path d="M-58 -4h32m-25 9h26" stroke="#ffed92" stroke-width="3"/><g transform="scale(.81) translate(-112 -38)" id="sprite"></g></g>
+<g id="sparks"></g></svg>
+<div class="cover"><h3 id="headline"></h3><div id="subtitle"></div><button class="go" id="launchGame">Take off</button></div>
+</div>
+<div class="bar"><div class="pad"><button id="flyUp" aria-label="Fly up">▲</button><button id="flyDown" aria-label="Fly down">▼</button></div><span id="combo"></span><button id="holdGame">Pause</button></div>
+<div class="hint">Tap a lane or use ↑ ↓. Catch gold stars, dodge red bugs. Blue shields block one hit.</div>
+</dialog>
+<script>
+(()=>{
+const q=s=>document.querySelector(s), box=q('#arcade'),field=q('#arcade .field'),cover=q('#arcade .cover'),hero=q('.flight'),pilot=q('#pilot')
+const svg=(tag,attrs,parent)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent.append(e);return e}
+for(const node of hero.querySelectorAll('svg> *'))if(!node.matches('defs,.buddy')&&node.parentNode===hero.querySelector('svg'))q('#horizon').append(node.cloneNode(true))
+q('#sprite').innerHTML=hero.querySelector('.buddy').innerHTML
+let mode='ready',lane,y,life,points,chain,age,shield,inv,items,dust,frame,last,next,best=0
+try{best=Number(localStorage.getItem('ds-flight-best'))||0}catch{}
+function hud(){
+ q('#points').textContent='★ '+points
+ q('#record').textContent='BEST '+best
+ q('#hearts').textContent='♥'.repeat(life)+'♡'.repeat(3-life)
+ q('#combo').textContent=shield?'Shield':chain>=3?chain+' streak':'Lv '+(1+Math.floor(age/15))
+}
+function reset(){
+ lane=1;y=120;life=3;points=chain=age=inv=next=0;shield=false;items=[];dust=[]
+ q('#skyItems').replaceChildren();q('#sparks').replaceChildren()
+ pilot.setAttribute('transform','translate(57 120)');pilot.style.opacity=1;pilot.style.filter='';hud()
+}
+function stop(state){
+ mode=state;cancelAnimationFrame(frame);cover.hidden=false
+ q('#headline').textContent=state==='over'?'Flight complete':state==='pause'?'Paused':'Ready to fly?'
+ q('#subtitle').textContent=state==='over'?points+' points · Best '+best:state==='pause'?'Your flight is on hold':'Collect stars to build a streak.'
+ q('#launchGame').textContent=state==='over'?'Fly again':state==='pause'?'Resume':'Take off'
+ q('#holdGame').disabled=true
+ q('#launchGame').focus()
+}
+function start(){
+ if(mode==='run'||!box.open)return
+ if(mode!=='pause')reset()
+ mode='run';cover.hidden=true;q('#holdGame').disabled=false;last=performance.now();frame=requestAnimationFrame(tick)
+}
+function spawn(row,type){
+ const el=svg('g',{},q('#skyItems'))
+ const paths={star:'M0 -16 5 -6 16 -5 8 3 10 14 0 9 -10 14 -8 3 -16 -5 -5 -6Z',bug:'M-10 -7H-5V-12H5V-7H10V-3H16V3H10V10H5V14H-5V10H-10V3H-16V-3H-10Z',shield:'M0 -15L13 -10V1Q12 11 0 16Q-12 11 -13 1V-10Z'}
+ svg('path',{d:paths[type],fill:{star:'#ffdb45',bug:'#ff4955',shield:'#59efff'}[type],stroke:'#322454','stroke-width':2.5},el)
+ svg('path',{d:type==='bug'?'M-7 -4L-2 -1M7 -4L2 -1':type==='star'?'M-6 -3L-2 -4L0 -8':'M-6 0L-1 5L7 -5',stroke:type==='bug'?'#301c43':'white','stroke-width':3,fill:'none'},el)
+ items.push({el,x:380,y:40+row*80,type})
+}
+function burst(x,y,color){
+ for(let i=0;i<9;i++)dust.push({el:svg('rect',{width:4,height:4,fill:color},q('#sparks')),x,y,dx:Math.cos(i*2.4)*85,dy:Math.sin(i*2.4)*85,t:.36})
+}
+function tick(now){
+ if(mode!=='run')return
+ const dt=Math.min(.04,Math.max(0,(now-last)/1000));last=now;age+=dt;inv-=dt
+ const speed=Math.min(245,118+age*2.2)
+ y+=(40+lane*80-y)*(1-Math.exp(-19*dt))
+ pilot.setAttribute('transform','translate(57 '+y+') rotate('+((40+lane*80-y)*.14)+')')
+ pilot.style.opacity=inv>0&&Math.floor(inv*9)%2?.45:1
+ pilot.style.filter=shield?'drop-shadow(0 0 7px #52fdff)':''
+ if(age>=next){
+ const row=Math.floor(Math.random()*3)
+ spawn(row,age>6&&Math.random()<.1?'shield':'star')
+ if(age>1)spawn((row+1+Math.floor(Math.random()*2))%3,'bug')
+ if(age>20&&Math.random()<.35){const bug=items[items.length-1];spawn(3-row-(bug.y-40)/80,'bug')}
+ next=age+Math.max(.79,1.34-age*.012)
+ }
+ items=items.filter(a=>{
+ a.x-=speed*dt;a.el.setAttribute('transform','translate('+a.x+' '+a.y+')')
+ if(Math.abs(a.x-57)<24&&Math.abs(a.y-y)<25){
+ if(a.type==='bug'){if(inv<=0){if(shield)shield=false;else life=Math.max(0,life-1);chain=0;inv=1}}
+ else if(a.type==='shield')shield=true
+ else{chain++;points+=10*Math.min(5,1+Math.floor(chain/5));if(points>best){best=points;try{localStorage.setItem('ds-flight-best',best)}catch{}}}
+ burst(a.x,a.y,a.type==='bug'?'#ff3649':'#fff5a1');a.el.remove();return false
+ }
+ if(a.x< -20){if(a.type==='star')chain=0;a.el.remove();return false}return true
+ })
+ dust=dust.filter(p=>{p.t-=dt;if(p.t<0){p.el.remove();return false}p.x+=p.dx*dt;p.y+=p.dy*dt;p.el.setAttribute('transform','translate('+p.x+' '+p.y+')');return true})
+ hud();if(!life)stop('over');else frame=requestAnimationFrame(tick)
+}
+function move(n){if(mode==='run')lane=Math.max(0,Math.min(2,n))}
+hero.onclick=()=>{reset();box.showModal();stop('ready')}
+q('#launchGame').onclick=start;q('#exitArcade').onclick=()=>box.close()
+q('#holdGame').onclick=()=>stop('pause')
+q('#flyUp').onclick=()=>move(lane-1);q('#flyDown').onclick=()=>move(lane+1)
+field.onpointerdown=e=>{const r=field.getBoundingClientRect();move(Math.floor(3*(e.clientY-r.top)/r.height))}
+box.onkeydown=e=>{
+ if(['ArrowUp','ArrowDown','w','s'].includes(e.key)){e.preventDefault();move(lane+(['ArrowUp','w'].includes(e.key)?-1:1))}
+ if(e.code==='Space'&&!e.repeat){e.preventDefault();mode==='run'?stop('pause'):start()}
+}
+box.addEventListener('close',()=>{mode='ready';cancelAnimationFrame(frame)})
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode==='run')stop('pause')})
+})()
+</script>
+</body></html>

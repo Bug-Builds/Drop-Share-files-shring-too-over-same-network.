@@ -187,16 +187,9 @@ button:active,.btn:not(.small,.secondary):active{transform:translateY(2px);box-s
 <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
 </defs></svg>
 <div class="app"><header class="topbar"><div class="brand"><span class="brand-mark"> <svg class="svg"><use href="#i-send"/></svg></span>DropShare</div><span id="connectionStatus" class="status" role="status"><span class="status-dot"></span><span id="statusText">Not connected</span></span><button id="themeBtn" aria-label="Toggle color theme"></button></header>
-<section class="androidPanel" aria-label="Android app">
-<a download="DropShare-1.4-beta.apk" href="./DropShare-1.4-beta.apk">
-<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M1 18a11 11 0 0 1 22 0Z"/><path stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="m4 4 4 6m12-6-4 6"/><g fill="#ffda68"><circle cx="7" cy="14" r="1.2"/><circle cx="17" cy="14" r="1.2"/></g></svg>
-<span><strong>Download Android APK</strong><small>1.4 beta · Android 10+ · 5.9 MB</small></span><b aria-hidden="true">↓</b></a>
-<details><summary>Offline sharing &amp; installation details</summary>
-<p>Use a code to connect to this website, or install the app on two Android phones for offline Nearby sharing with Google Play services.</p>
-<p>This standalone beta installs separately from DropShare Mini. Future beta builds may require uninstalling this version first.</p>
-SHA-256<code>0ef0a60e3bab4be57236c56ba00808ea6e4c7e176e94230f01d09ffbcec09b1e</code></details></section>
-<main class="card maincard">
-<button class="flight" type="button" aria-label="Play folder hop. Tap to jump over bugs"><svg viewBox="0 0 224 80" shape-rendering="crispEdges" aria-hidden="true">
+<section class="world" aria-label="DropShare landscape">
+<h1>From here<br>to <strong>anywhere.</strong><i aria-hidden="true">✦</i></h1>
+<div class="postcard"><button class="flight" type="button" aria-label="Play folder hop. Tap to jump over bugs"><svg viewBox="0 0 224 80" shape-rendering="crispEdges" aria-hidden="true">
 <defs>
  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#5446c7"/><stop offset=".48" stop-color="#b083ec"/><stop offset=".84" stop-color="#ffa59c"/><stop offset="1" stop-color="#ffe499"/></linearGradient>
  <g id="star" fill="#fff5bc"><path d="M0-3h1v3h2v1H1v3H0V1h-2V0h2z"/></g>
@@ -208,7 +201,7 @@ SHA-256<code>0ef0a60e3bab4be57236c56ba00808ea6e4c7e176e94230f01d09ffbcec09b1e</c
 <g fill="#ffefda"><path d="M9 15h1v1H9zM52 25h1v1h-1zM76 10h1v1h-1zM131 8h1v1h-1zM151 20h1v1h-1zM211 26h1v1h-1zM185 7h1v1h-1zM35 10h1v1h-1zM103 12h1v1h-1z"/></g>
 <g class="glint"><use href="#star" x="23" y="23"/><use href="#star" x="137" y="49"/><use href="#star" x="163" y="13"/></g>
 <g class="glint late"><use href="#star" x="64" y="16"/><use href="#star" x="83" y="42"/><use href="#star" x="204" y="12"/></g>
-<circle cx="174" cy="49" r="16" fill="#ffdf9b"/>
+<circle cx="174" cy="49" r="16" fill="#ffdf9b"/><circle id="moon" cx="168" cy="44" r="15" fill="#4f458d"/>
 <path fill="#ffa3a5" d="M156 49h36v1h-36zM156 53h36v2h-36zM156 58h36v3h-36z"/>
 <g class="breeze" fill="#ffc5cb"><use href="#cloud" x="32" y="42"/><use href="#cloud" x="193" y="38"/><use href="#cloud" x="-12" y="34"/></g>
 <path fill="#8564c8" d="M0 47h18v5h9v4h18v5h10v-4h8v-4h9v-4h7v4h6v4h8v4h8v5h30v-5h11v-4h7v-3h8v3h7v4h13v-5h11v-6h9v-5h9v-4h18v39H0z"/>
@@ -217,7 +210,7 @@ SHA-256<code>0ef0a60e3bab4be57236c56ba00808ea6e4c7e176e94230f01d09ffbcec09b1e</c
 <g fill="#302657"><path d="M0 56h12v4h15v5h13v3h18v3h12v3h18v3h14v3H0zM224 54h-12v7h-10v3h-8v4h-12v2h-12v4h-17v3h-14v3h85z"/>
 <use href="#fir" x="8" y="60"/><use href="#fir" x="20" y="66"/><use href="#fir" x="41" y="73"/><use href="#fir" x="213" y="62"/><use href="#fir" x="201" y="67"/><use href="#fir" x="178" y="76"/></g>
 <g id="hopTrack" display="none"><path fill="#261e48" d="M0 64h224v16H0z"/><path fill="#fec395" d="M0 64h224v2H0z"/><g id="hopBug"><path fill="#27183d" d="M-8 1v-6h2v-5h2v-3h2v3h4v-3h2v3h2v5h2v6z"/><path fill="#ff5864" d="M-5 0v-7H5v7z"/><path fill="#fff" d="M-4-6h2v2h-2zm5 0h2v2H1z"/></g></g>
-<g class="buddy">
+<g class="buddy"><g id="friendArt">
 <g transform="translate(96 32)"><use class="wing" href="#wing"/></g><g transform="translate(128 32) scale(-1 1)"><use class="wing" href="#wing"/></g>
 <path fill="#322454" d="M94 26h2v-2h13v2h3v2h16v2h2v20h-2v2H96v-2h-2z"/>
 <path fill="#ff925b" d="M96 26h12v2h3v2h17v20H96z"/>
@@ -227,7 +220,22 @@ SHA-256<code>0ef0a60e3bab4be57236c56ba00808ea6e4c7e176e94230f01d09ffbcec09b1e</c
 <path fill="#fff2a6" d="M96 34h32v2H96z"/>
 <path class="eyes" fill="#322454" d="M103 38h3v5h-3zM118 38h3v5h-3z"/>
 <path fill="#322454" d="M109 42h2v2h2v-2h2v2h-1v2h-4v-2h-1z"/><path fill="#ff9472" d="M100 43h4v2h-4zM120 43h4v2h-4z"/>
-</g></svg><span>▶ Tap to jump</span></button>
+</g></g>
+<use id="second" href="#friendArt" transform="translate(64 0)"/>
+<g id="parcel"><path fill="#ffdf63" stroke="#2a1944" stroke-width="2" d="M-8-6H8V6H-8Z"/><path fill="none" stroke="#2a1944" d="M-8-6L0 1 8-6"/></g>
+<g id="sparkle" stroke="#fff99b" stroke-width="3"><path d="M112 8v10m0 27v10M88 32h10m28 0h10m-8-17-6 6m-20 20-6 6m0-32 6 6m20 20 6 6"/></g>
+</svg><span>▶ Tap to jump</span></button>
+<div class="sceneRow"><span id="sceneStatus">Ready to pair</span><button type="button" id="skySwitch" aria-label="Change sky"></button></div></div>
+<section class="androidPanel" aria-label="Android app">
+<a download="DropShare-1.4-beta.apk" href="./DropShare-1.4-beta.apk">
+<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M1 18a11 11 0 0 1 22 0Z"/><path stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="m4 4 4 6m12-6-4 6"/><g fill="#ffda68"><circle cx="7" cy="14" r="1.2"/><circle cx="17" cy="14" r="1.2"/></g></svg>
+<span><strong>Download Android APK</strong><small>1.4 beta · Android 10+ · 5.9 MB</small></span><b aria-hidden="true">↓</b></a>
+<details><summary>Offline sharing &amp; installation details</summary>
+<p>Use a code to connect to this website, or install the app on two Android phones for offline Nearby sharing with Google Play services.</p>
+<p>This standalone beta installs separately from DropShare Mini. Future beta builds may require uninstalling this version first.</p>
+SHA-256<code>0ef0a60e3bab4be57236c56ba00808ea6e4c7e176e94230f01d09ffbcec09b1e</code></details></section>
+</section>
+<main class="card maincard">
 <div class="section-label"><h2 id="sectionTitle">Online sharing</h2><span class="mini" id="queueBadge"></span></div>
 <div class="devicebar" id="network"><div class="device" aria-label="This device"><span class="device-icon" id="localIcon"><svg class="svg"><use href="#i-monitor"/></svg></span><span class="device-info"><strong id="myName">This device</strong><small>You</small></span></div><span class="wire" aria-hidden="true"></span><div class="device remote waiting" id="remoteDevice"><span class="device-icon" id="remoteIcon"><svg class="svg"><use href="#i-monitor"/></svg></span><span class="device-info"><strong id="remoteName">Other device</strong><small id="remoteHint">Not connected</small></span></div></div>
 <div id="pairingControls"><div class="pair-tabs" id="pairTabs"><button class="active" type="button" aria-pressed="true" data-tab="host"><svg class="svg"><use href="#i-zap"/></svg>My code</button><button type="button" aria-pressed="false" data-tab="join"><svg class="svg"><use href="#i-link"/></svg>Enter code</button></div>
@@ -287,6 +295,49 @@ function setStatus(text,cls=''){
  $('#cancelPair').hidden=!role||connected;
  joinCells.forEach(el=>el.readOnly=joining);
  const el=$('#connectionStatus');el.className='status '+cls;$('#statusText').textContent=text;$('#footerStatus').textContent=text;}
+const vista=document.querySelector('.flight'),skySwitch=document.querySelector('#skySwitch'),sceneStatus=document.querySelector('#sceneStatus')
+const skies=[
+ ['Sunrise','#698dea','#ffadaa','#ffe4a4','#fff4d9'],
+ ['Daylight','#388fea','#67d7ff','#beebfa','#ffecb9'],
+ ['Sunset','#5446c7','#b083ec','#ffa59c','#ffe499'],
+ ['Midnight','#111637','#302865','#6358a5','#ff9f9f']]
+let skyChoice=-1,nightHour=-1,celebrate
+function setSky(){
+ const hour=new Date().getHours()
+ nightHour=hour
+ const n=skyChoice<0?(hour<5||hour>=20?3:hour<9?0:hour<17?1:2):skyChoice
+ document.querySelectorAll('#sky stop').forEach((el,i)=>el.setAttribute('stop-color',skies[n][i+1]))
+ vista.dataset.night=String(n===3)
+ skySwitch.textContent=(skyChoice<0?'Auto · ':'')+skies[n][0]+' ↻'
+}
+skySwitch.onclick=()=>{
+ skyChoice=skyChoice===3?-1:skyChoice+1
+ setSky()
+}
+setSky()
+setInterval(()=>{if(skyChoice===-1&&nightHour!==new Date().getHours())setSky()},60000)
+function worldLink(on){
+ vista.classList.toggle('linked',on)
+ vista.classList.remove('moving','success')
+ sceneStatus.textContent=on?'Devices paired':'Ready to pair'
+}
+function parcel(dir,pct){
+ if(!vista.classList.contains('linked'))return
+ clearTimeout(celebrate)
+ vista.classList.remove('success');vista.classList.add('moving')
+ const t=Math.min(100,Math.max(0,pct))/100
+ document.querySelector('#parcel').setAttribute('transform','translate('+(dir==='out'?71+82*t:153-82*t)+' '+(38-14*Math.sin(t*Math.PI))+')')
+ sceneStatus.textContent=(dir==='out'?'Sending ':'Receiving ')+Math.round(pct)+'%'
+}
+function landed(ok){
+ if(!vista.classList.contains('linked'))return
+ vista.classList.remove('moving')
+ vista.classList.toggle('success',ok)
+ sceneStatus.textContent=ok?'Delivered!':'Transfer stopped'
+ clearTimeout(celebrate)
+ celebrate=setTimeout(()=>{vista.classList.remove('success');if(vista.classList.contains('linked'))sceneStatus.textContent='Devices paired'},1900)
+}
+
 function updateMetrics(){
  const q=outbound.filter(j=>['queued','sending','paused'].includes(j.state)).length;
  $('#queueBadge').textContent=q?`${q} queued`:'';
@@ -299,7 +350,7 @@ function setConnected(on){
   $('#sectionTitle').textContent=on?'Share files':'Connect devices';
   if(on)$('#routeDetail').textContent='Connected securely';
   if(window.AndroidBridge)try{AndroidBridge.setKeepAwake(!!on)}catch{}
- $('.flight').toggleAttribute('hidden',on);
+ worldLink(on);
  connected=on;
  $('#pairingControls').hidden=on;$('#connectedControls').hidden=!on;
  $('#shareSection').hidden=!on;
@@ -631,7 +682,7 @@ async function saveNativeBlob(blob,name){
     toast('Saved to Downloads/DropShare: '+name);
   }catch(e){try{bridge.abortSave(handle)}catch{};toast('Save failed: '+(e.message||e),true);throw e;}
 }
-function makeEntry(name,dir,bytes,kind='file',type=''){const el=document.createElement('div');el.className='transfer';const pict=kind==='message'?'message':type.startsWith('image/')?'image':'file';const fileico=document.createElement('div');fileico.className='file-ico'+(pict!=='file'?' '+pict:'');fileico.innerHTML=ico(pict);const main=document.createElement('div');main.className='transfer-main';const top=document.createElement('div');top.className='filetop';const text=document.createElement('div');text.className='filename';text.textContent=name;const tag=document.createElement('span');tag.className='filetag';tag.textContent=dir==='out'?'Sending':'Receiving';top.append(text,tag);const details=document.createElement('div');details.className='filedetails';details.textContent=kind==='file'?`${dir==='out'?'↑ Outgoing':'↓ Incoming'} · ${size(bytes)} · Waiting`:`${dir==='out'?'↑ Sent':'↓ Received'} message`;const bar=document.createElement('div');bar.className='fileprogress';const fill=document.createElement('i');bar.append(fill);const bottom=document.createElement('div');bottom.className='filebottom';const pc=document.createElement('span');pc.className='percent';pc.textContent=kind==='file'?'0%':'';const actions=document.createElement('div');actions.className='fileactions';bottom.append(pc,actions);main.append(top,details);if(kind==='file')main.append(bar,bottom);else main.append(bottom);el.append(fileico,main);$('#transferList').prepend(el);const out={node:el,kind,done:false,objectUrl:null,actions,details,tag,fileico,bar,fill,pc,last:0,type,name,dir,bytes};addEntry(out);return Object.assign(out,{progress(b,txt,force=false){const t=performance.now();if(!force&&t-this.last<100)return;this.last=t;this.node.classList.add('running');this.fill.style.width=(this.bytes?Math.min(100,b/this.bytes*100):100).toFixed(2)+'%';this.pc.textContent=(this.bytes?Math.min(100,Math.round(b/this.bytes*100)):100)+'%';this.details.textContent=txt;this.tag.textContent=dir==='out'?'Sending':'Receiving';this.tag.className='filetag running';},status(s){this.details.textContent=s;},finish(txt,blob){this.node.classList.remove('running');this.done=true;this.fill.style.width='100%';this.pc.textContent='100%';this.details.textContent=txt;this.tag.className='filetag success';this.tag.textContent='Complete';this.actions.innerHTML='';if(blob){const url=URL.createObjectURL(blob);this.objectUrl=url;const a=document.createElement('a');a.className='action';a.href=url;a.download=this.name;a.innerHTML=ico('download')+' Save';if(window.AndroidBridge){a.href='#';a.removeAttribute('download');a.onclick=ev=>{ev.preventDefault();saveNativeBlob(blob,this.name).catch(()=>{});};}this.actions.append(a);if(blob.type.startsWith('image/')){this.fileico.innerHTML='';this.fileico.style.backgroundImage=`url(${JSON.stringify(url).slice(1,-1)})`;}}},bad(txt){this.node.classList.remove('running');this.done=true;this.details.textContent=txt;this.tag.className='filetag failed';this.tag.textContent='Stopped';this.actions.innerHTML='';}});}
+function makeEntry(name,dir,bytes,kind='file',type=''){const el=document.createElement('div');el.className='transfer';const pict=kind==='message'?'message':type.startsWith('image/')?'image':'file';const fileico=document.createElement('div');fileico.className='file-ico'+(pict!=='file'?' '+pict:'');fileico.innerHTML=ico(pict);const main=document.createElement('div');main.className='transfer-main';const top=document.createElement('div');top.className='filetop';const text=document.createElement('div');text.className='filename';text.textContent=name;const tag=document.createElement('span');tag.className='filetag';tag.textContent=dir==='out'?'Sending':'Receiving';top.append(text,tag);const details=document.createElement('div');details.className='filedetails';details.textContent=kind==='file'?`${dir==='out'?'↑ Outgoing':'↓ Incoming'} · ${size(bytes)} · Waiting`:`${dir==='out'?'↑ Sent':'↓ Received'} message`;const bar=document.createElement('div');bar.className='fileprogress';const fill=document.createElement('i');bar.append(fill);const bottom=document.createElement('div');bottom.className='filebottom';const pc=document.createElement('span');pc.className='percent';pc.textContent=kind==='file'?'0%':'';const actions=document.createElement('div');actions.className='fileactions';bottom.append(pc,actions);main.append(top,details);if(kind==='file')main.append(bar,bottom);else main.append(bottom);el.append(fileico,main);$('#transferList').prepend(el);const out={node:el,kind,done:false,objectUrl:null,actions,details,tag,fileico,bar,fill,pc,last:0,type,name,dir,bytes};addEntry(out);return Object.assign(out,{progress(b,txt,force=false){const t=performance.now();if(!force&&t-this.last<100)return;this.last=t;parcel(dir,this.bytes?Math.min(100,b/this.bytes*100):100);this.node.classList.add('running');this.fill.style.width=(this.bytes?Math.min(100,b/this.bytes*100):100).toFixed(2)+'%';this.pc.textContent=(this.bytes?Math.min(100,Math.round(b/this.bytes*100)):100)+'%';this.details.textContent=txt;this.tag.textContent=dir==='out'?'Sending':'Receiving';this.tag.className='filetag running';},status(s){this.details.textContent=s;},finish(txt,blob){landed(true);this.node.classList.remove('running');this.done=true;this.fill.style.width='100%';this.pc.textContent='100%';this.details.textContent=txt;this.tag.className='filetag success';this.tag.textContent='Complete';this.actions.innerHTML='';if(blob){const url=URL.createObjectURL(blob);this.objectUrl=url;const a=document.createElement('a');a.className='action';a.href=url;a.download=this.name;a.innerHTML=ico('download')+' Save';if(window.AndroidBridge){a.href='#';a.removeAttribute('download');a.onclick=ev=>{ev.preventDefault();saveNativeBlob(blob,this.name).catch(()=>{});};}this.actions.append(a);if(blob.type.startsWith('image/')){this.fileico.innerHTML='';this.fileico.style.backgroundImage=`url(${JSON.stringify(url).slice(1,-1)})`;}}},bad(txt){landed(false);this.node.classList.remove('running');this.done=true;this.details.textContent=txt;this.tag.className='filetag failed';this.tag.textContent='Stopped';this.actions.innerHTML='';}});}
 function action(label,icon,cb,red=false){const b=document.createElement('button');b.type='button';b.className='action'+(red?' red':'');b.innerHTML=ico(icon)+' '+label;b.onclick=cb;return b;}
 function jobButtons(j){const a=j.entry.actions;a.innerHTML='';if(j.state==='failed'&&j.file){a.append(action('Retry','refresh',()=>{if(!connected){toast('Reconnect before retrying',true);return;}j.cancelled=false;j.paused=false;j.queued=0;j.state='queued';j.entry.done=false;j.entry.node.classList.remove('running','paused');j.entry.tag.textContent='Queued';j.entry.tag.className='filetag';j.entry.fill.style.width='0%';j.entry.pc.textContent='0%';j.entry.status('Waiting to resend');jobButtons(j);updateMetrics();pump();}));}if(j.state==='queued'||j.state==='sending'||j.state==='paused'){if(j.state==='sending'||j.state==='paused'){a.append(action(j.state==='paused'?'Resume':'Pause',j.state==='paused'?'play':'pause',()=>{j.paused=!j.paused;j.state=j.paused?'paused':'sending';j.entry.node.classList.toggle('paused',j.paused);j.entry.tag.textContent=j.paused?'Paused':'Sending';j.entry.details.textContent=j.paused?'Paused · '+size(j.queued)+' queued':j.entry.details.textContent;jobButtons(j);}));}a.append(action('Cancel','x',()=>cancelJob(j),true));}}
 function queueFiles(files){if(!connected){toast('Connect to a device before sending files',true);return;}const accepted=Array.from(files||[]).filter(f=>f&&Number.isSafeInteger(f.size));for(const f of accepted){const j={id:id(),file:f,state:'queued',cancelled:false,paused:false,queued:0,t0:0,entry:makeEntry(f.name,'out',f.size,'file',f.type||'')};j.entry.status('↑ Outgoing · '+size(f.size)+' · In queue');outbound.push(j);jobButtons(j);}if(accepted.length)toast(accepted.length+' file'+(accepted.length===1?'':'s')+' added to queue');pump();updateMetrics();}
@@ -780,4 +831,66 @@ btn.onclick=()=>{
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&running)stop()})
 })()
 </script>
-</body></html>
+<style>body{background-color:var(--bg);background-image:radial-gradient(var(--line) 1px,transparent 1.3px),radial-gradient(ellipse at 10% 12%,#ffb37432,transparent 58%),radial-gradient(ellipse at 90% 84%,#916aff2a,transparent 60%);background-size:18px 18px,100% 100%,100% 100%}
+.app{width:min(100%,1030px);display:grid;grid-template-columns:1.12fr 1fr;gap:22px 34px;align-items:start}
+.app>*{min-width:0}
+.topbar,.footer,.activity{grid-column:1/-1}
+.topbar{padding:0 0 17px;border-bottom:1px solid var(--edge);gap:12px}
+.brand{font-size:27px;letter-spacing:-1.55px;margin-right:auto}
+.brand-mark{width:37px;height:37px;transform:rotate(-7deg)}
+#connectionStatus{border:1px solid var(--line);padding:7px 12px;border-radius:30px;background:var(--paper)}
+#themeBtn{width:37px;height:37px;background:var(--paper)}
+.world{min-width:0;display:flex;flex-direction:column;gap:16px}
+.world h1{font:900 clamp(44px,5vw,65px)/.98 system-ui;letter-spacing:-.075em;margin:0;color:var(--ink)}
+.world h1 strong{color:var(--accent);font-weight:inherit}
+.world h1 i{display:inline-block;font:normal .75em/1 monospace;color:var(--hot);transform:rotate(10deg);margin-left:9px}
+.postcard{border:2px solid var(--edge);border-radius:18px;overflow:hidden;background:var(--paper);box-shadow:4px 5px var(--shadow)}
+.world .flight{width:100%;margin:0;display:block;border:0;border-bottom:2px solid var(--edge)}
+.flight>span{box-shadow:0 2px 0 #211638;letter-spacing:.02em}
+#sky stop{transition:stop-color .75s}
+.sceneRow{padding:9px 12px;display:flex;align-items:center;justify-content:space-between;gap:6px;font:700 12px monospace}
+#skySwitch{background:var(--soft);padding:8px 10px;font:inherit;color:var(--accent);white-space:nowrap}
+#sceneStatus{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#sceneStatus:before{content:'✦';color:var(--hot);margin-right:6px}
+.androidPanel{margin:4px 0 0;box-shadow:none;border:1px solid var(--line);background:var(--paper)}
+.androidPanel a{padding:10px 14px}
+.androidPanel details{padding:7px 14px}
+.androidPanel summary:after{content:' ＋';color:var(--accent)}
+.androidPanel details[open] summary:after{content:' −'}
+.maincard{padding:clamp(21px,3vw,35px);grid-column:2;grid-row:2;align-self:center;overflow:visible}
+.section-label{justify-content:space-between;margin-bottom:21px}
+#sectionTitle{font:850 clamp(25px,2.8vw,34px)/1.1 system-ui;letter-spacing:-.056em}
+.section-label:after{content:'⇄';font:bold 23px monospace;color:var(--accent);background:var(--soft);padding:5px 9px;border-radius:10px;transform:rotate(5deg)}
+.section-label:has(.mini:not(:empty)):after{display:none}
+#pairTabs{margin:18px 0 12px}
+#pairTabs button{min-height:46px}
+#hostPane .helper,#joinPane .helper{color:var(--muted);margin:19px 0 15px}
+#createBtn,#joinBtn{min-height:54px;border-radius:14px;font-size:16px}
+.activity{margin:0;border-radius:17px;box-shadow:2px 3px var(--shadow)}
+.activity summary{font-size:15px}
+.footer{padding:0 2px}
+#second,#parcel,#sparkle{display:none}
+.flight.linked:not(.running) #second,.flight.moving:not(.running) #parcel,.flight.success:not(.running) #sparkle{display:block}
+.flight.linked:not(.running) .buddy{animation:friend 2s ease-in-out infinite alternate}
+#second{filter:hue-rotate(135deg)}
+#sparkle{transform-origin:112px 32px;animation:burst .8s both}
+@keyframes friend{from{transform:translate(-64px,0)}to{transform:translate(-64px,-5px)}}
+@keyframes burst{0%{transform:scale(.1)}80%{opacity:1}100%{opacity:0;transform:scale(1.5)}}
+.flight[data-night=true] .breeze{opacity:.4}
+.flight[data-night=true] #moon{display:block}
+#moon{display:none}
+@media(max-width:820px){
+.app{width:min(100%,480px);display:flex;flex-direction:column;align-items:stretch;gap:16px}
+.topbar{gap:7px;padding-bottom:11px}.brand{font-size:21px}.brand-mark{width:29px;height:29px}
+#connectionStatus{font-size:11px;padding:5px 7px}
+.world{gap:13px}.world h1{display:none}.androidPanel{order:-1;margin:0;border:1px solid var(--edge)}
+.androidPanel a{padding:7px 11px}.androidPanel details{padding:5px 11px}.androidPanel svg{width:32px;height:32px}
+.androidPanel strong{font-size:14px}.maincard{align-self:stretch;padding:18px}
+.sceneRow{padding:6px 10px}#skySwitch{padding:6px 8px}
+.section-label{margin-bottom:12px}#pairTabs{margin:12px 0 8px}
+#pairTabs button{min-height:38px}.footer{flex-wrap:wrap}
+}
+@media(max-width:370px){.brand{font-size:18px}.topbar{gap:4px}.status{max-width:100px}#themeBtn{width:32px;height:32px}.sceneRow{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.flight.linked:not(.running) .buddy{animation:none;transform:translateX(-64px)}}
+@media(min-width:821px){.app>.world{grid-column:1;grid-row:2}.maincard{align-self:start;margin-top:6px}.maincard #pairingControls{padding-top:4px}.maincard #hostPane .helper,.maincard #joinPane .helper{margin:25px 0}.connect-note{margin-top:22px}}
+</style></body></html>

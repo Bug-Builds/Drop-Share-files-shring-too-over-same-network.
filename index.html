@@ -218,7 +218,7 @@ body.dragging:has(#shareSection:not([hidden])):after{content:'Release to send fi
 #qrPane summary:after,#roomInvite summary:after{content:' ＋'}
 #qrPane[open] summary:after,#roomInvite[open] summary:after{content:' −'}
 @media(prefers-reduced-motion:reduce){#morningBirds,#butterflies,#cityLights,.flight.bye:not(.running) #second{display:none!important}}
-</style></head><body>
+</style><style>.strongRow{display:flex;align-items:center;gap:12px;justify-content:space-between;margin-top:14px;font:600 13px system-ui;cursor:pointer;color:var(--ink)}.strongRow small{display:block;font-size:11px;margin-top:3px;font-weight:400;color:var(--muted)}.strongRow input{width:21px;height:21px;flex-shrink:0;accent-color:var(--accent)}</style></head><body>
 <svg width="0" height="0" aria-hidden="true" style="position:absolute;overflow:hidden"><defs>
 <symbol id="i-send" viewBox="0 0 24 24"><path d="m21 3-7.7 18-3.4-7.9L2 9.7 21 3ZM21 3 9.9 13.1"/></symbol>
 <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V3m0 0L7 8m5-5 5 5M5 16.5v2A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5v-2"/></symbol>
@@ -244,13 +244,13 @@ body.dragging:has(#shareSection:not([hidden])):after{content:'Release to send fi
 <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
 </defs></svg>
 <canvas id="valley" aria-hidden="true"></canvas><div class="app"><header class="topbar"><div class="brand"><span class="brand-mark"> <svg class="svg"><use href="#i-send"/></svg></span>DropShare</div><section class="androidPanel" aria-label="Android app">
-<a download="DropShare-1.6-beta.apk" href="./DropShare-1.6-beta.apk">
+<a download="DropShare-1.7-beta.apk" href="./DropShare-1.7-beta.apk">
 <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M1 18a11 11 0 0 1 22 0Z"/><path stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="m4 4 4 6m12-6-4 6"/><g fill="#ffda68"><circle cx="7" cy="14" r="1.2"/><circle cx="17" cy="14" r="1.2"/></g></svg>
-<span><strong><span class="long">Download </span>APK ↓</strong><small>1.6 beta · Android 10+ · 7.0 MB</small></span><b aria-hidden="true">↓</b></a>
-<details><summary aria-label="Android installation details">i</summary><div class="popSheet"><strong>DropShare for Android</strong><p>1.6 beta · Android 10+ · 7.0 MB</p>
-<p>Scan with the camera or choose a QR screenshot. Only Nearby needs Google Play services. Find future updates in Settings → Check for updates.</p>
-<p>Coming from 1.4 or 1.5 beta? Save pending files and uninstall the old beta before installing 1.6. This one-time signing change resets app settings.</p>
-SHA-256<code>32474d2c63e243924f047e83f040cce14d3d8561bf3e7828295b77ef59cc2922</code></div></details></section><button id="themeBtn" aria-label="Toggle color theme"></button></header>
+<span><strong><span class="long">Download </span>APK ↓</strong><small>1.7 beta · Android 10+ · 7.1 MB</small></span><b aria-hidden="true">↓</b></a>
+<details><summary aria-label="Android installation details">i</summary><div class="popSheet"><strong>DropShare for Android</strong><p>1.7 beta · Android 10+ · 7.1 MB</p>
+<p>Strong connection helps keep paired devices online. Interrupted files can resume within two minutes if both devices stay open and support resume.</p>
+<p>On 1.6 beta, use Settings → Check for updates. Keep your current installation. On 1.4 or 1.5, save pending files and uninstall the older beta before installing 1.7.</p>
+SHA-256<code>c078e947adad4dac4e75036b07efc19f17a9e450e953394d20e50b0e2aebe256</code></div></details></section><button id="themeBtn" aria-label="Toggle color theme"></button></header>
 <main class="card maincard"><section class="world" aria-label="DropShare landscape">
 <div class="postcard"><button class="flight" type="button" aria-label="Play folder hop. Tap to jump over bugs"><svg viewBox="0 0 224 80" shape-rendering="crispEdges" aria-hidden="true">
 <defs>
@@ -303,7 +303,7 @@ SHA-256<code>32474d2c63e243924f047e83f040cce14d3d8561bf3e7828295b77ef59cc2922</c
 <div id="joinPane" class="pair-content" hidden><p class="helper">Type the six-digit code</p><div id="joinCode" class="code-digits"></div><button class="btn" id="joinBtn">Connect</button><div id="joinLabel" class="pulse-inline" hidden><i></i>Connecting automatically…</div></div>
 <button id="cancelPair" hidden>Cancel pairing</button><div id="errorMsg" class="error-text" role="alert"></div><p class="connect-note">No account needed. Keep both devices online.</p></div>
 <div id="connectedControls" hidden><div class="connected-strip"><svg class="svg"><use href="#i-check"/></svg><div><strong>Ready to share</strong><small id="routeDetail">Connected securely</small></div><button class="btn small" id="disconnectBtn">Disconnect</button></div></div>
-<div class="share" id="shareSection" hidden><div id="dropzone" role="button" tabindex="0" aria-label="Choose files" class="zone"><span class="zone-icon"><svg class="svg"><use href="#i-upload"/></svg></span><span><strong>Choose files or drop them here</strong><small>Photos, videos, documents, any file</small></span></div><input type="file" id="filePicker" multiple hidden><div class="share-foot"><span id="dropHint" class="placeholder">Drop files here</span><button class="btn small secondary" id="browseBtn"><svg class="svg"><use href="#i-file"/></svg> Choose files</button></div><div class="dock"><button id="folder">Folder ZIP</button><input hidden type="file" multiple webkitdirectory id="folderFiles"><button id="clip">Paste clipboard</button></div><p id="resumeHint">After a drop, reconnect in both tabs and tap Retry to resume a supported transfer.</p><div class="text-send"><input id="messageInput" type="text" maxlength="20000" aria-label="Message" placeholder="Send a message or link…"><button class="btn" id="messageSend"><svg class="svg"><use href="#i-send"/></svg> Send</button></div></div>
+<div class="share" id="shareSection" hidden><div id="dropzone" role="button" tabindex="0" aria-label="Choose files" class="zone"><span class="zone-icon"><svg class="svg"><use href="#i-upload"/></svg></span><span><strong>Choose files or drop them here</strong><small>Photos, videos, documents, any file</small></span></div><input type="file" id="filePicker" multiple hidden><div class="share-foot"><span id="dropHint" class="placeholder">Drop files here</span><button class="btn small secondary" id="browseBtn"><svg class="svg"><use href="#i-file"/></svg> Choose files</button></div><div class="dock"><button id="folder">Folder ZIP</button><input hidden type="file" multiple webkitdirectory id="folderFiles"><button id="clip">Paste clipboard</button></div><p id="resumeHint">Keep both tabs open. Strong connection resumes files after brief drops when both devices support it.</p><div class="text-send"><input id="messageInput" type="text" maxlength="20000" aria-label="Message" placeholder="Send a message or link…"><button class="btn" id="messageSend"><svg class="svg"><use href="#i-send"/></svg> Send</button></div></div>
 <button id="offlineEntry" class="offline-entry" type="button" hidden>
 <span class="offline-icon" aria-hidden="true">⇄</span>
 <span class="offline-text"><strong>Nearby sharing</strong><small>Android to Android without internet</small></span>
@@ -311,6 +311,7 @@ SHA-256<code>32474d2c63e243924f047e83f040cce14d3d8561bf3e7828295b77ef59cc2922</c
 <div class="dock">
 <button id="roomsBtn"><svg class="svg"><use href="#i-message"/></svg>Rooms</button><button id="radarBtn"><svg class="svg"><use href="#i-globe"/></svg>Radar</button><button id="ghost" aria-pressed="false"><svg class="svg"><use href="#i-shield"/></svg>Ghost off</button>
 </div>
+<label class="strongRow"><span>Strong connection<small>Keep the screen awake and resume interrupted files</small></span><input type="checkbox" id="strongLink"></label>
 <p id="ghostNote" hidden>On disconnect, clear this tab’s activity, drafts and partial files. Saved downloads stay on your device.</p>
 <section id="radarPane" hidden class="inset"><strong>Tab radar</strong><p>Find active codes in other tabs of this browser profile. For other devices, create a code and show its QR.</p><div id="signals"></div></section>
 <dialog id="viewMedia" aria-label="File preview"><form method="dialog"><button class="btn small">Close preview</button></form><div id="player"></div></dialog>
@@ -361,7 +362,7 @@ let autoload = safeRead('dropshare-autosave')==='true'; $('#autoDownload').check
 $('#autoDownload').onchange=e=>{autoload=e.target.checked;safeSave('dropshare-autosave',String(autoload));toast(autoload?'Auto-save enabled (subject to browser restrictions)':'Auto-save disabled');};
 function toast(s,bad=false){const e=document.createElement('div');e.className='toast'+(bad?' err':'');e.innerHTML=ico(bad?'x':'check');const sp=document.createElement('span');sp.textContent=s;e.append(sp);$('#toasts').append(e);setTimeout(()=>e.remove(),4200);}
 function fail(s){$('#errorMsg').textContent=s||'';if(s)toast(s,true)}
-const READ_BATCH=2<<20,MAX_CHUNK=64<<10,BUFFER_HIGH=8<<20,BUFFER_LOW=2<<20;
+const READ_BATCH=2<<20,MAX_CHUNK=64<<10,BUFFER_HIGH=4<<20,BUFFER_LOW=1<<20;
 const oldWebKit = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Safari/.test(navigator.userAgent)&&!/Chrome|Chromium|CriOS|FxiOS|Edg/.test(navigator.userAgent));
 const localChunkLimit=oldWebKit?16<<10:MAX_CHUNK;
 let remoteChunkLimit=16<<10;
@@ -445,7 +446,7 @@ function wipe(){clearPic();
 $('#ghost').onclick=()=>{
  ghost=!ghost;$('#ghost').innerHTML=ico('shield')+(ghost?'Ghost on':'Ghost off')
  $('#ghost').setAttribute('aria-pressed',String(ghost));$('#ghostNote').hidden=!ghost
- if(ghost)partial=null; if(ghost)try{sessionStorage.removeItem(sessionKey)}catch{}
+ if(ghost){failWaiting('Ghost mode enabled');receipts.clear();partial=null;} if(ghost)try{sessionStorage.removeItem(sessionKey)}catch{}
 }
 function previewButton(container,url,type){
  const tag=type.startsWith('image/')?'img':type.startsWith('video/')?'video':type.startsWith('audio/')?'audio':''
@@ -487,7 +488,7 @@ function askOffset(j){
  if(!j.retry||!remoteResume)return Promise.resolve(0)
  return new Promise(resolve=>{
  const done=n=>{clearTimeout(timeout);resumePending=null;resolve(n)}
- const timeout=setTimeout(()=>done(0),2000)
+ const timeout=setTimeout(()=>done(0),12000)
  resumePending={id:j.id,size:j.file.size,done}
  sendCtl({t:'offset?',id:j.id,size:j.file.size})
  })
@@ -559,7 +560,7 @@ function setConnected(on){
   if(on)$('#routeDetail').textContent='Connected securely';
   if(window.AndroidBridge)try{AndroidBridge.setKeepAwake(!!on)}catch{}
  worldLink(on);if(on){vista.classList.remove('search');$('#radarPane').hidden=true;}else if(connected&&ghost)wipe();
- connected=on;
+ connected=on;power();
  $('#pairingControls').hidden=on;$('#connectedControls').hidden=!on;
  $('#shareSection').hidden=!on;
  $('#dropzone').classList.toggle('disabled',!on);
@@ -592,9 +593,148 @@ $('#copyCodeBtn').onclick=async()=>toast(await copyText(currentCode)?'Pairing co
 $('#copyLinkBtn').onclick=async()=>{if(!linkAvailable()){toast('Invite links require a hosted webpage',true);return;}const url=new URL(location.href);url.searchParams.set('join',currentCode);toast(await copyText(url.href)?'Invite link copied':'Could not copy link');};
 const PEER_OPTS={serialization:'raw',reliable:true};
 const peerId=code=>'dsl-'+code;
+// Separate signaling health from the ordered data channel. A lost WebSocket
+// alone is never a reason to close an established file transfer.
+let strong=safeRead('dropshare-strong')!=='false';
+const strongBox=$('#strongLink');
+strongBox.checked=strong;
+let wake=null,wakePending=false,lastRx=0,lastDrain=0,lastBeat=0,lastAmount=0;
+let sessionId=id(),partner='',confirmed=false,restoreUntil=0,restoreTimer=null;
+const receipts=new Map();
+function power(){
+ const active=strong&&(connected||Date.now()<restoreUntil);
+ window.AndroidBridge?.protectLink?.(active,strong);
+ if(window.AndroidBridge||!navigator.wakeLock)return;
+ if(!active||document.hidden){
+   if(wake){wake.release().catch(()=>{});wake=null;}
+ }else if(!wake&&!wakePending){
+   wakePending=true;
+   navigator.wakeLock.request('screen').then(lock=>{
+     wake=lock;lock.addEventListener('release',()=>{if(wake===lock)wake=null;});
+     if(!strong||(!connected&&Date.now()>=restoreUntil)||document.hidden){lock.release().catch(()=>{});}
+   }).catch(()=>{}).finally(()=>wakePending=false);
+ }
+}
+strongBox.onchange=()=>{
+ strong=strongBox.checked;safeSave('dropshare-strong',String(strong));power();
+ if(!strong)failWaiting('Automatic resume disabled');
+ toast(strong?'Strong connection on':'Standard connection on');
+};
+// A frozen remote page cannot answer JS pings. Check ICE consent before
+// replacing an otherwise open channel, even after the usual heartbeat grace.
+let iceSample=null,checkingIce=false;
+async function verifyTransport(c){
+ if(checkingIce||conn!==c)return;
+ checkingIce=true;
+ const before=lastRx;
+ try{
+   const report=await c.peerConnection.getStats();
+   if(conn!==c||lastRx!==before||document.hidden)return;
+   const pair=[...report.values()].find(v=>v.type==='candidate-pair'&&v.state==='succeeded'&&v.nominated);
+   if(!pair||!Number.isFinite(pair.responsesReceived))return;
+   const sample={id:pair.id,responses:pair.responsesReceived,requests:pair.requestsSent,when:Date.now()};
+   if(iceSample&&iceSample.id===sample.id&&sample.responses===iceSample.responses){
+     if(sample.when-iceSample.when>=30000&&sample.requests>iceSample.requests)onConnectionLost(c);
+     return;
+   }
+   iceSample=sample;
+ }catch{}finally{checkingIce=false;}
+}
+function monitor(){
+ if(!connected||!conn||!dc)return;
+ const now=Date.now(),pc=conn.peerConnection,amount=dc.bufferedAmount;
+ // A delayed timer after sleep is not a series of missed replies.
+ if(now-lastBeat>40000)lastRx=lastDrain=now;
+ lastBeat=now;
+ if(amount<lastAmount)lastDrain=now;
+ lastAmount=amount;
+ if(dc.readyState!=='open'||['closed','failed'].includes(pc?.connectionState)||
+    ['closed','failed'].includes(pc?.iceConnectionState)){onConnectionLost(conn);return;}
+ const silent=now-Math.max(lastRx,lastDrain);
+ if(strong&&silent>35000&&!document.hidden){
+    setStatus('Checking link…','working');
+    if(silent>45000&&navigator.onLine)verifyTransport(conn);
+ }
+ if(amount<BUFFER_LOW){
+   try{sendCtl({t:'ping',at:now});}catch{if(dc?.readyState!=='open')onConnectionLost(conn);}
+ }
+ if(peer?.disconnected)repairSignal(peer);
+}
+function checkLink(){
+ if(!role||manualStop||document.hidden)return;
+ if(!connected){
+   if(!conn&&navigator.onLine){
+     clearTimeout(retryTimer);retryTimer=null;scheduleRetry(150);
+   }
+   return;
+ }
+ lastRx=lastDrain=Date.now();monitor();power();
+}
+function failWaiting(reason){
+ for(const j of outbound)if(j.state==='recovering'){
+   j.state='failed';j.cancelled=true;j.paused=false;j.entry.bad(reason);jobButtons(j);
+ }
+ if(partial){partial.entry.bad(reason);partial=null;}
+ restoreUntil=0;clearTimeout(restoreTimer);power();updateMetrics();
+}
+function forgetSession(){
+ failWaiting('Session ended · retry manually');
+ partner='';sessionId=id();confirmed=false;receipts.clear();
+}
+function hello(m){
+ if(confirmed)return;
+ const token=typeof m.session==='string'&&m.session.length<=80?m.session:'';
+ const same=!!partner&&token===partner;
+ if(partner&&!same){
+   failWaiting('Device changed · retry manually');receipts.clear();
+ }
+ partner=token;confirmed=true;
+ remoteResume=m.resume===true;
+ remoteChunkLimit=Number.isSafeInteger(m.maxChunk)&&m.maxChunk>=1024?Math.min(m.maxChunk,MAX_CHUNK):16<<10;
+ showRemote(m.name,m.kind);
+ if(!same||!strong||ghost||!remoteResume||Date.now()>restoreUntil){
+   if(restoreUntil)failWaiting('Resume unavailable · retry manually');
+ }else{
+   for(const j of outbound)if(j.state==='recovering'){
+     j.retry=true;j.cancelled=false;j.state='queued';j.entry.status('Reconnected · resuming');jobButtons(j);
+   }
+   clearTimeout(restoreTimer);restoreUntil=0;
+ }
+ updateMetrics();pump();
+}
+function startRecovery(){
+ restoreUntil=Date.now()+120000;clearTimeout(restoreTimer);
+ restoreTimer=setTimeout(()=>failWaiting('Resume expired · retry manually'),120000);
+}
+function linkLost(){
+ const recover=strong&&!manualStop&&!ghost&&partner&&remoteResume;
+ if(recover)startRecovery();
+ confirmed=false;
+ for(const w of ackWaiters.values()){clearTimeout(w.timer);w.reject(Error('Device disconnected'));}
+ ackWaiters.clear();
+ if(resumePending)resumePending.done(0);
+ if(incoming){
+    if(recover){partial=incoming;partial.entry.status('Waiting for the sender to reconnect…');}
+    else incoming.entry.bad('Connection interrupted');
+    incoming=null;
+ }
+ remoteResume=false;
+ for(const j of outbound){
+   if(!['queued','sending','paused'].includes(j.state))continue;
+   j.cancelled=true;
+   if(recover){
+     j.state='recovering';j.entry.status('Waiting to reconnect…');
+   }else{
+     j.state='failed';j.paused=false;j.entry.bad('Connection interrupted · retry manually');
+   }
+   jobButtons(j);
+ }
+ activeRate=0;$('#network').classList.remove('sending','receiving');updateMetrics();
+}
+
 let role=null,roomCode='',manualStop=false,retryTimer=null,retryAttempt=0,heartbeatTimer=null,iceTimer=null,signalTimer=null;
 const peerReady=p=>p&&!p.destroyed&&p.open&&!p.disconnected;
-function clearSessionTimers(){clearProbe();clearTimeout(signalWatch);clearTimeout(attemptTimer);clearTimeout(retryTimer);retryTimer=null;clearTimeout(iceTimer);iceTimer=null;clearTimeout(signalTimer);signalTimer=null;clearInterval(heartbeatTimer);heartbeatTimer=null;}
+function clearSessionTimers(){clearTimeout(signalWatch);clearTimeout(attemptTimer);clearTimeout(retryTimer);retryTimer=null;clearTimeout(iceTimer);iceTimer=null;clearTimeout(signalTimer);signalTimer=null;clearInterval(heartbeatTimer);heartbeatTimer=null;}
 function disconnectSockets(){const oldConn=conn,oldPeer=peer;conn=null;dc=null;peer=null;try{oldConn?.close()}catch{}try{oldPeer?.destroy()}catch{}}
 function checkPeerJs(){if(typeof Peer!=='function'){fail('The connection library did not load. Check your internet.');return false;}return true;}
 function setWaitingUI(){
@@ -636,7 +776,7 @@ function openHostPeer(){
   if(peer&&!peer.destroyed&&!peer.disconnected&&peer.open)return;
   const p=new Peer(peerId(roomCode));peer=p;bindSignal(p);
   p.on('open',()=>{if(peer!==p||manualStop)return;retryAttempt=0;clearTimeout(retryTimer);retryTimer=null;showCode(roomCode);$('#createBtn').hidden=true;$('#createBtn').disabled=false;$('#copyCodeBtn').hidden=false;$('#copyLinkBtn').hidden=!linkAvailable();$('#waitLabel').hidden=false;if(!connected)setStatus('Waiting for device','working');});
-  p.on('connection',c=>{if(peer!==p||manualStop){c.close();return;}if(conn){c.close();if(connected)checkLink();return;}attach(c);});
+  p.on('connection',c=>{if(peer!==p||manualStop){c.close();return;}if(conn){c.close();if(connected)monitor();return;}attach(c);});
   p.on('error',e=>{
     if(peer!==p||manualStop)return;
     if(e.type==='unavailable-id'){ // Fixed room code may still be held by a stale server session.
@@ -653,7 +793,7 @@ function openHostPeer(){
   });
 }
 function host(){
-  if(!checkPeerJs())return;manualStop=true;clearSessionTimers();disconnectSockets();
+  if(!checkPeerJs())return;manualStop=true;clearSessionTimers();disconnectSockets();forgetSession();
   role='host';roomCode=String(Math.floor(100000+Math.random()*900000));currentCode=roomCode;manualStop=false;joining=false;retryAttempt=0;
   showTab('host');showCode('');$('#createBtn').disabled=true;$('#createBtn').hidden=false;$('#waitLabel').hidden=false;setStatus('Creating code…','working');openHostPeer();
 }
@@ -678,7 +818,7 @@ function connectToHost(){
 function joinDevices(){
   if(joining||connected)return;
   const code=joinCells.map(x=>x.value).join('');if(!/^\d{6}$/.test(code)){fail('Enter the six-digit code.');return;}
-  if(!checkPeerJs())return;manualStop=true;clearSessionTimers();disconnectSockets();
+  if(!checkPeerJs())return;manualStop=true;clearSessionTimers();disconnectSockets();forgetSession();
   role='join';roomCode=code;currentCode='';manualStop=false;joining=true;retryAttempt=0;
   $('#joinLabel').hidden=false;$('#joinBtn').disabled=true;setStatus('Connecting…','working');createJoinPeer();
 }
@@ -689,7 +829,8 @@ function scheduleRetry(delay){
   setWaitingUI();setStatus('Reconnecting…','working');
   retryTimer=setTimeout(()=>{
     retryTimer=null;
-    if(manualStop||connected||!role||conn||!navigator.onLine)return;
+    if(manualStop||connected||!role||conn)return;
+    if(!navigator.onLine){scheduleRetry(5000);return;}
     if(peer?.destroyed)peer=null;
     if(peer?.disconnected){repairSignal(peer);return;}
     if(peer&&!peerReady(peer))return; // bindSignal owns the opening timeout.
@@ -702,7 +843,7 @@ function scheduleRetry(delay){
 }
 function chunkSize(){const n=conn?.peerConnection?.sctp?.maxMessageSize;return Math.max(1024,Math.min(localChunkLimit,remoteChunkLimit,Number.isFinite(n)&&n>0?n:MAX_CHUNK));}
 function sendCtl(data){if(dc?.readyState==='open')dc.send(JSON.stringify(data));else throw Error('Connection is closed');}
-function waitForBuffer(){const channel=dc;return new Promise((resolve,reject)=>{let timer;let settled=false;const finish=(err)=>{if(settled)return;settled=true;channel.removeEventListener('bufferedamountlow',check);channel.removeEventListener('close',closed);clearInterval(timer);err?reject(err):resolve();};const closed=()=>finish(Error('Device disconnected'));const check=()=>{if(channel.readyState!=='open')return closed();if(channel.bufferedAmount<=BUFFER_LOW)finish();};channel.addEventListener('bufferedamountlow',check);channel.addEventListener('close',closed);timer=setInterval(check,100);check();});}
+function waitForBuffer(){const channel=dc;return new Promise((resolve,reject)=>{let timer;let settled=false;const finish=(err)=>{if(settled)return;settled=true;channel.removeEventListener('bufferedamountlow',check);channel.removeEventListener('close',closed);clearInterval(timer);err?reject(err):resolve();};const closed=()=>finish(Error('Device disconnected'));const check=()=>{if(channel!==dc||channel.readyState!=='open')return closed();if(channel.bufferedAmount<=BUFFER_LOW)finish();};channel.addEventListener('bufferedamountlow',check);channel.addEventListener('close',closed);timer=setInterval(check,100);check();});}
 // Read one slab ahead while the ordered channel sends the current slab.
 // Capture speculative errors so cancellation never leaks a rejected promise.
 async function readSlab(file, offset){
@@ -724,58 +865,58 @@ function attach(c){
     dc.addEventListener('close',()=>onConnectionLost(c));
     dc.binaryType='arraybuffer';dc.bufferedAmountLowThreshold=BUFFER_LOW;
     remoteChunkLimit=16<<10;joining=false;$('#joinLabel').hidden=true;$('#joinBtn').disabled=false;$('#waitLabel').hidden=true;
-    setConnected(true);setStatus('Connected','connected');$('#remoteHint').textContent='Connected device';
-    sendCtl({t:'hello',name:me.name,kind:me.kind,maxChunk:localChunkLimit,version:3,resume:true});
-    clearInterval(heartbeatTimer);heartbeatTimer=setInterval(()=>{if(dc?.readyState==='open'){try{sendCtl({t:'ping',at:Date.now()})}catch{}}},18000);
+    iceSample=null;lastRx=lastBeat=lastDrain=Date.now();lastAmount=0;confirmed=false;setConnected(true);setStatus('Connected','connected');$('#remoteHint').textContent='Connected device';
+    try{sendCtl({t:'hello',name:me.name,kind:me.kind,maxChunk:localChunkLimit,version:4,resume:!ghost,session:sessionId});}
+    catch{onConnectionLost(c);return;}
+    clearInterval(heartbeatTimer);
+    heartbeatTimer=setInterval(()=>{if(strong||Date.now()-lastBeat>=18000)monitor();},9000);
     const pc=c.peerConnection;
     if(pc){const watch=()=>{
       if(conn!==c||manualStop)return;
       const state=pc.connectionState||pc.iceConnectionState;
       if(state==='failed'||state==='closed'){onConnectionLost(c);return;}
       if(state==='disconnected'){
-        if(!iceTimer)iceTimer=setTimeout(()=>{iceTimer=null;if(conn===c&&(pc.connectionState==='disconnected'||pc.iceConnectionState==='disconnected'))onConnectionLost(c);},30000);
+        if(!iceTimer)iceTimer=setTimeout(()=>{iceTimer=null;if(conn===c&&(pc.connectionState==='disconnected'||pc.iceConnectionState==='disconnected'))onConnectionLost(c);},strong?60000:30000);
       } else {clearTimeout(iceTimer);iceTimer=null;}
     };
     pc.addEventListener?.('connectionstatechange',watch);pc.addEventListener?.('iceconnectionstatechange',watch);
   }
-    toast('Connected');setTimeout(()=>route(c),1200);pump();
+    toast('Connected');setTimeout(()=>route(c),1200);
   });
-  c.on('data',d=>{if(conn===c){if(probeTimer)clearProbe();onData(d);}});
+  c.on('data',d=>{if(conn===c){iceSample=null;lastRx=Date.now();if($('#statusText').textContent==='Checking link…')setStatus('Connected','connected');onData(d);}});
   c.on('close',()=>onConnectionLost(c));
   c.on('error',()=>{if(conn===c&&(!connected||dc?.readyState!=='open'))onConnectionLost(c);});
 }
-function markTransfersInterrupted(){
-  for(const [key,w] of ackWaiters){clearTimeout(w.timer);w.reject(Error('Device disconnected'));}ackWaiters.clear();
-  if(resumePending)resumePending.done(0);if(incoming){if(!manualStop&&!ghost&&remoteResume)partial=incoming;incoming.entry.bad('Connection lost · retry on sender');incoming=null;}remoteResume=false;
-  for(const j of outbound){
-    if(j.state==='queued'&&!manualStop){
-      j.state='failed';j.entry.bad('Connection lost · retry when ready');jobButtons(j);
-    }else if(j.state==='sending'||j.state==='paused'){
-      j.paused=false;j.cancelled=true;j.state='failed';j.entry.bad('Connection interrupted · retry after reconnection');jobButtons(j);
-    }
-  }
-  activeRate=0;$('#network').classList.remove('sending','receiving');updateMetrics();
-}
+
 function onConnectionLost(c){
   if(conn!==c||manualStop)return;
   const wasConnected=connected;
-  clearTimeout(attemptTimer);clearProbe();
-  if(wasConnected){
-    // Re-register the same room after a genuine loss, even if the socket looks open.
-    clearTimeout(signalTimer);signalTimer=null;
-    clearTimeout(signalWatch);
-    const stalePeer=peer;peer=null;conn=null;
-    try{stalePeer?.destroy();}catch{}
+  clearTimeout(attemptTimer);
+  // Preserve an available host registration while the guest redials.
+  if(wasConnected&&(role==='join'||!peerReady(peer))){
+    clearTimeout(signalTimer);signalTimer=null;clearTimeout(signalWatch);
+    const stale=peer;peer=null;conn=null;
+    try{stale?.destroy();}catch{}
   }
   conn=null;dc=null;clearInterval(heartbeatTimer);heartbeatTimer=null;clearTimeout(iceTimer);iceTimer=null;
   try{c.close()}catch{}
-  markTransfersInterrupted();setWaitingUI();setStatus('Reconnecting…','working');
+  linkLost();setWaitingUI();setStatus('Reconnecting…','working');
   $('#remoteHint').textContent='Reconnecting';
   if(wasConnected)toast('Connection lost · attempting to reconnect',true);
   scheduleRetry(wasConnected?700:undefined);
+  // A socket may still look registered after a network change.
+  if(wasConnected&&role==='host'&&peer){
+    const registered=peer;
+    setTimeout(()=>{
+      if(peer!==registered||connected||conn||role!=='host'||manualStop)return;
+      peer=null;try{registered.destroy();}catch{}
+      scheduleRetry(300);
+    },15000);
+  }
 }
-function manualDisconnect(){
-  manualStop=true;clearSessionTimers();disconnectSockets();markTransfersInterrupted();partial=null;if(ghost)wipe();
+function manualDisconnect(notify=true){
+  if(connected&&notify)try{sendCtl({t:'bye'});}catch{}
+  manualStop=true;clearSessionTimers();disconnectSockets();linkLost();forgetSession();partial=null;if(ghost)wipe();
   for(const j of outbound){if(j.state==='queued'){j.cancelled=true;j.state='cancelled';j.entry.bad('Cancelled on disconnect');jobButtons(j);}}
   role=null;roomCode='';currentCode='';joining=false;retryAttempt=0;
   setConnected(false);setStatus('Not connected');$('#remoteName').textContent='Other device';$('#remoteHint').textContent='Not connected';
@@ -793,7 +934,7 @@ $('#disconnectBtn').onclick=()=>{
 $('#reloadBtn').onclick=()=>{if(connected&&outbound.some(x=>['queued','sending','paused'].includes(x.state))&&!confirm('Restart and stop transfers?'))return;location.reload();};
 // A tab can return with a live data channel and a dead signaling socket.
 // Keep the channel until WebRTC fails or a foreground probe goes unanswered.
-let hiddenAt=0, probeTimer=null, attemptTimer=null, signalWatch=null;
+let hiddenAt=0, attemptTimer=null, signalWatch=null;
 const sessionKey='dropshare:foreground';
 function rememberPair(){
   try{
@@ -801,39 +942,8 @@ function rememberPair(){
     else sessionStorage.setItem(sessionKey,JSON.stringify({role,roomCode,time:Date.now()}));
   }catch{}
 }
-function clearProbe(){
-  clearTimeout(probeTimer);probeTimer=null;
-  if(connected&&$('#statusText').textContent==='Checking link…')setStatus('Connected','connected');
-}
-function checkLink(){
-  if(!role||manualStop||document.hidden||!navigator.onLine)return;
-  const c=conn;
-  if(!connected){
-    if(!c){clearTimeout(retryTimer);retryTimer=null;scheduleRetry(150);}
-    return;
-  }
-  if(!c||probeTimer)return;
-  const pc=c.peerConnection;
-  if(!c.open||dc?.readyState!=='open'||['closed','failed'].includes(pc?.connectionState)){
-    onConnectionLost(c);return;
-  }
-  if(peer?.disconnected)repairSignal(peer);
-  try{sendCtl({t:'ping',at:Date.now()});}catch{onConnectionLost(c);return;}
-  const before=dc.bufferedAmount;
-  probeTimer=setTimeout(()=>{
-    probeTimer=null;
-    if(document.hidden||conn!==c||!connected)return;
-    if(dc.bufferedAmount<before){checkLink();return;}
-    setStatus('Checking link…','working');
-    probeTimer=setTimeout(()=>{
-      probeTimer=null;
-      if(conn===c&&!document.hidden&&navigator.onLine)onConnectionLost(c);
-    },30000);
-    try{sendCtl({t:'ping',at:Date.now()});}catch{onConnectionLost(c);}
-  },6000);
-}
 function background(){
-  hiddenAt=Date.now();clearProbe();rememberPair();
+  hiddenAt=Date.now();rememberPair();
 }
 function foreground(){
   if(document.hidden||manualStop||!role)return;
@@ -892,14 +1002,35 @@ async function saveNativeBlob(blob,name){
 }
 function makeEntry(name,dir,bytes,kind='file',type=''){const el=document.createElement('div');el.className='transfer';const pict=kind==='message'?'message':type.startsWith('image/')?'image':'file';const fileico=document.createElement('div');fileico.className='file-ico'+(pict!=='file'?' '+pict:'');fileico.innerHTML=ico(pict);const main=document.createElement('div');main.className='transfer-main';const top=document.createElement('div');top.className='filetop';const text=document.createElement('div');text.className='filename';text.textContent=name;const tag=document.createElement('span');tag.className='filetag';tag.textContent=dir==='out'?'Sending':'Receiving';top.append(text,tag);const details=document.createElement('div');details.className='filedetails';details.textContent=kind==='file'?`${dir==='out'?'↑ Outgoing':'↓ Incoming'} · ${size(bytes)} · Waiting`:`${dir==='out'?'↑ Sent':'↓ Received'} message`;const bar=document.createElement('div');bar.className='fileprogress';const fill=document.createElement('i');bar.append(fill);const bottom=document.createElement('div');bottom.className='filebottom';const pc=document.createElement('span');pc.className='percent';pc.textContent=kind==='file'?'0%':'';const actions=document.createElement('div');actions.className='fileactions';bottom.append(pc,actions);main.append(top,details);if(kind==='file')main.append(bar,bottom);else main.append(bottom);el.append(fileico,main);$('#transferList').prepend(el);const out={node:el,kind,done:false,objectUrl:null,actions,details,tag,fileico,bar,fill,pc,last:0,type,name,dir,bytes};addEntry(out);return Object.assign(out,{progress(b,txt,force=false){const t=performance.now();if(!force&&t-this.last<100)return;this.last=t;parcel(dir,this.bytes?Math.min(100,b/this.bytes*100):100);this.node.classList.add('running');this.fill.style.width=(this.bytes?Math.min(100,b/this.bytes*100):100).toFixed(2)+'%';this.pc.textContent=(this.bytes?Math.min(100,Math.round(b/this.bytes*100)):100)+'%';this.details.textContent=txt;this.tag.textContent=dir==='out'?'Sending':'Receiving';this.tag.className='filetag running';},status(s){this.details.textContent=s;},finish(txt,blob){landed(true);this.node.classList.remove('running');this.done=true;this.fill.style.width='100%';this.pc.textContent='100%';this.details.textContent=txt;this.tag.className='filetag success';this.tag.textContent='Complete';this.actions.innerHTML='';if(blob){const url=URL.createObjectURL(blob);this.objectUrl=url;const a=document.createElement('a');a.className='action';a.href=url;a.download=this.name;a.innerHTML=ico('download')+' Save';if(window.AndroidBridge){a.href='#';a.removeAttribute('download');a.onclick=ev=>{ev.preventDefault();saveNativeBlob(blob,this.name).catch(()=>{});};}this.actions.append(a);previewButton(this.actions,url,blob.type);if(blob.type.startsWith('image/')){this.fileico.innerHTML='';this.fileico.style.backgroundImage=`url(${JSON.stringify(url).slice(1,-1)})`;}}},bad(txt){landed(false);this.node.classList.remove('running');this.done=true;this.details.textContent=txt;this.tag.className='filetag failed';this.tag.textContent='Stopped';this.actions.innerHTML='';}});}
 function action(label,icon,cb,red=false){const b=document.createElement('button');b.type='button';b.className='action'+(red?' red':'');b.innerHTML=ico(icon)+' '+label;b.onclick=cb;return b;}
-function jobButtons(j){const a=j.entry.actions;a.innerHTML='';if(j.state==='failed'&&j.file){a.append(action('Retry','refresh',()=>{if(!connected){toast('Reconnect before retrying',true);return;}j.retry=true;j.cancelled=false;j.paused=false;j.queued=0;j.state='queued';j.entry.done=false;j.entry.node.classList.remove('running','paused');j.entry.tag.textContent='Queued';j.entry.tag.className='filetag';j.entry.fill.style.width='0%';j.entry.pc.textContent='0%';j.entry.status('Waiting to resend');jobButtons(j);updateMetrics();pump();}));}if(j.state==='queued'||j.state==='sending'||j.state==='paused'){if(j.state==='sending'||j.state==='paused'){a.append(action(j.state==='paused'?'Resume':'Pause',j.state==='paused'?'play':'pause',()=>{j.paused=!j.paused;j.state=j.paused?'paused':'sending';j.entry.node.classList.toggle('paused',j.paused);j.entry.tag.textContent=j.paused?'Paused':'Sending';j.entry.details.textContent=j.paused?'Paused · '+size(j.queued)+' queued':j.entry.details.textContent;jobButtons(j);}));}a.append(action('Cancel','x',()=>cancelJob(j),true));}}
+function jobButtons(j){const a=j.entry.actions;a.innerHTML='';if(j.state==='failed'&&j.file){a.append(action('Retry','refresh',()=>{if(!connected){toast('Reconnect before retrying',true);return;}j.retry=true;j.cancelled=false;j.paused=false;j.queued=0;j.state='queued';j.entry.done=false;j.entry.node.classList.remove('running','paused');j.entry.tag.textContent='Queued';j.entry.tag.className='filetag';j.entry.fill.style.width='0%';j.entry.pc.textContent='0%';j.entry.status('Waiting to resend');jobButtons(j);updateMetrics();pump();}));}if(['recovering','queued','sending','paused'].includes(j.state)){if(j.state==='sending'||j.state==='paused'){a.append(action(j.state==='paused'?'Resume':'Pause',j.state==='paused'?'play':'pause',()=>{j.paused=!j.paused;j.state=j.paused?'paused':'sending';j.entry.node.classList.toggle('paused',j.paused);j.entry.tag.textContent=j.paused?'Paused':'Sending';j.entry.details.textContent=j.paused?'Paused · '+size(j.queued)+' queued':j.entry.details.textContent;jobButtons(j);}));}a.append(action('Cancel','x',()=>cancelJob(j),true));}}
 function queueFiles(files){if(!connected){toast('Connect to a device before sending files',true);return;}const accepted=Array.from(files||[]).filter(f=>f&&Number.isSafeInteger(f.size));for(const f of accepted){const j={id:id(),file:f,state:'queued',cancelled:false,paused:false,queued:0,t0:0,entry:makeEntry(f.name,'out',f.size,'file',f.type||'')};j.entry.status('↑ Outgoing · '+size(f.size)+' · In queue');outbound.push(j);jobButtons(j);}if(accepted.length)toast(accepted.length+' file'+(accepted.length===1?'':'s')+' added to queue');pump();updateMetrics();}
-function cancelJob(j){if(j.state==='done'||j.state==='failed'||j.state==='cancelled')return;j.cancelled=true;j.paused=false;if(j.state==='queued'){j.state='cancelled';j.entry.bad('Cancelled before sending');updateMetrics();}else{j.entry.status('Cancelling transfer…');jobButtons(j);}}
-async function pump(){if(working||!connected)return;working=true;try{while(connected){const j=outbound.find(x=>x.state==='queued'&&!x.cancelled);if(!j)break;await sendFile(j);outbound=outbound.filter(item=>item.state!=='done'&&item.state!=='cancelled');}}finally{working=false;updateMetrics();}}
-function waitAck(fileId){return new Promise((resolve,reject)=>{const timer=setTimeout(()=>{ackWaiters.delete(fileId);reject(Error('Receiver did not confirm file completion'));},120000);ackWaiters.set(fileId,{resolve,reject,timer});});}
-async function sendFile(j){const f=j.file;j.state='sending';j.t0=performance.now();let ticker;const tick=()=>{if(dc?.readyState!=='open'||j.cancelled)return;const moved=Math.min(f.size,Math.max(0,j.queued-dc.bufferedAmount));const elapsed=Math.max(.2,(performance.now()-j.t0)/1000);const speed=moved/elapsed;activeRate=speed;const eta=speed>0?Math.ceil((f.size-moved)/speed):null;const desc=`↑ ${size(moved)} of ${size(f.size)} · ${size(speed)}/s${eta!==null?' · '+(eta<2?'Almost done':eta+'s left'):''}`;if(!j.paused)j.entry.progress(moved,desc);updateMetrics();};
+function cancelJob(j){if(j.state==='done'||j.state==='failed'||j.state==='cancelled')return;j.cancelled=true;j.paused=false;if(j.state==='queued'||j.state==='recovering'){j.state='cancelled';j.entry.bad('Cancelled before sending');updateMetrics();}else{j.entry.status('Cancelling transfer…');jobButtons(j);}}
+async function pump(){if(working||!connected||!confirmed)return;working=true;try{while(connected&&confirmed){const j=outbound.find(x=>x.state==='queued'&&!x.cancelled);if(!j)break;await sendFile(j);outbound=outbound.filter(item=>item.state!=='done'&&item.state!=='cancelled');}}finally{working=false;updateMetrics();}}
+function waitAck(fileId){
+ const channel=dc;
+ return new Promise((resolve,reject)=>{
+   let bytes=channel.bufferedAmount;
+   const waiter={resolve,reject,timer:null};
+   function check(){
+     if(ackWaiters.get(fileId)!==waiter)return;
+     if(channel===dc&&channel.readyState==='open'&&(document.hidden||channel.bufferedAmount<bytes)){
+       bytes=channel.bufferedAmount;waiter.timer=setTimeout(check,30000);return;
+     }
+     ackWaiters.delete(fileId);reject(Error('Receiver did not confirm file completion'));
+   }
+   waiter.timer=setTimeout(check,120000);ackWaiters.set(fileId,waiter);
+ });
+}
+async function sendFile(j){const f=j.file;j.state=j.paused?'paused':'sending';j.t0=performance.now();let ticker;const tick=()=>{if(dc?.readyState!=='open'||j.cancelled)return;const moved=Math.min(f.size,Math.max(0,j.queued-dc.bufferedAmount));const elapsed=Math.max(.2,(performance.now()-j.t0)/1000);const speed=moved/elapsed;activeRate=speed;const eta=speed>0?Math.ceil((f.size-moved)/speed):null;const desc=`↑ ${size(moved)} of ${size(f.size)} · ${size(speed)}/s${eta!==null?' · '+(eta<2?'Almost done':eta+'s left'):''}`;if(!j.paused)j.entry.progress(moved,desc);updateMetrics();};
   $('#network').classList.add('sending');jobButtons(j);
-  try{const original=dc;j.queued=await askOffset(j);if(original!==dc||j.cancelled)throw Error('Transfer stopped');setPic(f);sendCtl({t:'file-start',id:j.id,name:f.name,size:f.size,type:f.type,offset:j.queued});ticker=setInterval(tick,170);
+  const original=dc;
+  try{
+    const offset=await askOffset(j);
+    if(original!==dc||j.cancelled)throw Error('Transfer stopped');
+    if(offset===-1){
+      j.state='done';j.entry.finish('Sent · '+size(f.size));completedCount++;completedBytes+=f.size;return;
+    }
+    j.queued=offset;setPic(f);sendCtl({t:'file-start',id:j.id,name:f.name,size:f.size,type:f.type,offset:j.queued});ticker=setInterval(tick,170);
     const channel=dc;
     let pending=f.size>j.queued?readSlab(f,j.queued):null;
     while(pending && !j.cancelled){
@@ -918,6 +1049,7 @@ async function sendFile(j){const f=j.file;j.state='sending';j.t0=performance.now
         const n=Math.min(limit,bytes.length-i);
         try{channel.send(bytes.subarray(i,i+n));}
         catch(e){
+          if(e.name==='OperationError'&&channel.readyState==='open'&&channel.bufferedAmount>BUFFER_LOW){await waitForBuffer();continue;}
           if(n<=16384||channel.readyState!=='open')throw e;
           limit=remoteChunkLimit=16384;
           continue;
@@ -926,13 +1058,17 @@ async function sendFile(j){const f=j.file;j.state='sending';j.t0=performance.now
         j.queued+=n;
       }
     }
+    if(original!==dc)return;
     if(j.cancelled){if(j.state==='failed')throw Error('Connection interrupted');if(dc?.readyState==='open')sendCtl({t:'file-cancel',id:j.id});j.state='cancelled';j.entry.bad('Cancelled by sender');return;}
     // Reliable ordered WebRTC delivers file-end after every binary chunk.
     sendCtl({t:'file-end',id:j.id});
     // The receiver confirms the full byte count. No additional drain poll is needed.
     await waitAck(j.id);
     j.state='done';j.entry.finish('Sent · '+size(f.size)+' · '+size(f.size/Math.max(.001,(performance.now()-j.t0)/1000))+'/s');completedCount++;completedBytes+=f.size;toast('Sent: '+f.name);
-  }catch(e){if(j.state!=='cancelled'){j.state='failed';j.entry.bad('Failed: '+(e?.message||e));toast('Could not send '+f.name,true);if(dc?.readyState==='open'){try{sendCtl({t:'file-cancel',id:j.id})}catch{}}}}
+  }catch(e){
+    if(original!==dc||j.state==='recovering')return;
+    if(original?.readyState!=='open'&&conn){onConnectionLost(conn);return;}
+    if(j.state!=='cancelled'){j.state='failed';j.entry.bad('Failed: '+(e?.message||e));toast('Could not send '+f.name,true);if(dc?.readyState==='open'){try{sendCtl({t:'file-cancel',id:j.id})}catch{}}}}
   finally{clearPic();clearInterval(ticker);const w=ackWaiters.get(j.id);if(w){clearTimeout(w.timer);ackWaiters.delete(j.id);w.reject(Error('Transfer interrupted'));}if(j.state==='done'||j.state==='cancelled')j.file=null;jobButtons(j);activeRate=0;$('#network').classList.remove('sending');updateMetrics();}
 }
 function messageEntry(dir,message){const en=makeEntry(dir==='out'?'Message sent':'Message received',dir,0,'message');en.node.classList.toggle('outgoing',dir==='out');const body=document.createElement('p');body.className='msg-body';const chunks=message.split(/(https?:\/\/[^\s]+)/g);chunks.forEach((part,i)=>{if(i%2){const a=document.createElement('a');a.href=part;a.target='_blank';a.rel='noopener noreferrer';a.textContent=part;body.append(a);}else body.append(document.createTextNode(part));});en.node.querySelector('.transfer-main').append(body);en.done=true;en.tag.className='filetag success';en.tag.textContent=dir==='out'?'Sent':'Received';if(dir==='in')en.actions.append(action('Copy','copy',async()=>toast(await copyText(message)?'Message copied':'Could not copy message')));return en;}
@@ -941,21 +1077,35 @@ $('#messageSend').onclick=sendMessage;$('#messageInput').onkeydown=e=>{if(e.key=
 function onData(data){if(typeof data!=='string'){if(!incoming)return;const arr=data instanceof Blob?null:data; // PeerJS normally delivers ArrayBuffer when serialization=raw.
     if(!arr){data.arrayBuffer().then(b=>receiveBytes(b));}else receiveBytes(arr);return;}
   let m;try{m=JSON.parse(data);}catch{return;}if(!m||!m.t)return;
+  if(m.t==='bye'){manualDisconnect(false);toast('Other device disconnected');return;}
   if(m.t==='ping'){try{sendCtl({t:'pong',at:m.at})}catch{};return;}
   if(m.t==='pong')return;
   if(m.t==='offset?'){
- sendCtl({t:'offset!',id:m.id,got:partial&&partial.id===m.id&&partial.size===m.size?partial.got:0});return
+ const complete=receipts.get(m.id)===m.size;
+ try{sendCtl({t:'offset!',id:m.id,complete,got:partial&&partial.id===m.id&&partial.size===m.size?partial.got:0});}catch{}
+ return
  }
- if(m.t==='offset!'){if(resumePending&&resumePending.id===m.id&&Number.isSafeInteger(m.got)&&m.got>=0&&m.got<=resumePending.size)resumePending.done(m.got);return}
- if(m.t==='hello'){remoteResume=m.resume===true;remoteChunkLimit=Number.isSafeInteger(m.maxChunk)&&m.maxChunk>=1024?Math.min(m.maxChunk,MAX_CHUNK):16<<10;showRemote(m.name,m.kind);}
-  else if(m.t==='file-start'){if(incoming){incoming.entry.bad('Overlapping transfer interrupted');incoming=null;}if(typeof m.name!=='string'||!Number.isSafeInteger(m.size)||m.size<0)return;const name=m.name.slice(0,512);const en=makeEntry(name,'in',m.size,'file',m.type||'');const saved=partial&&partial.id===m.id&&partial.name===name&&partial.size===m.size&&partial.got===m.offset?partial:null;partial=null;incoming={id:m.id,name,size:m.size,type:typeof m.type==='string'?m.type:'',got:saved?saved.got:0,chunks:saved?saved.chunks:[],t0:performance.now(),entry:en};$('#network').classList.add('receiving');en.status('↓ Incoming · '+size(m.size)+' · Starting…');}
-  else if(m.t==='file-end'&&incoming&&m.id===incoming.id){const f=incoming;incoming=null;$('#network').classList.remove('receiving');if(f.got!==f.size){f.entry.bad(`Incomplete file · ${size(f.got)} of ${size(f.size)}`);return;}const blob=new Blob(f.chunks,{type:f.type||'application/octet-stream'});f.entry.finish('Received · '+size(blob.size),blob);completedCount++;completedBytes+=blob.size;activeRate=0;updateMetrics();try{sendCtl({t:'file-received',id:f.id})}catch{}if(autoload){if(window.AndroidBridge){saveNativeBlob(blob,f.name).catch(()=>{});}else{const a=f.entry.actions.querySelector('a');if(a)try{a.click()}catch{}}}toast('Received: '+f.name);}
+ if(m.t==='offset!'){if(resumePending&&resumePending.id===m.id&&Number.isSafeInteger(m.got)&&m.got>=0&&m.got<=resumePending.size)resumePending.done(m.complete===true?-1:m.got);return}
+ if(m.t==='hello'){hello(m);return;}
+  else if(m.t==='file-start'){if(incoming){incoming.entry.bad('Overlapping transfer interrupted');incoming=null;}if(typeof m.name!=='string'||!Number.isSafeInteger(m.size)||m.size<0)return;const name=m.name.slice(0,512);const saved=partial&&partial.id===m.id&&partial.name===name&&partial.size===m.size&&partial.got===m.offset?partial:null;
+    if(partial&&!saved)partial.entry.bad('Previous attempt interrupted');
+    const en=saved?saved.entry:makeEntry(name,'in',m.size,'file',typeof m.type==='string'?m.type:'');
+    partial=null;incoming={id:m.id,name,size:m.size,type:typeof m.type==='string'?m.type:'',got:saved?saved.got:0,chunks:saved?saved.chunks:[],sealed:saved?.sealed||0,pendingBytes:saved?.pendingBytes||0,t0:performance.now(),entry:en};$('#network').classList.add('receiving');en.status('↓ Incoming · '+size(m.size)+' · Starting…');}
+  else if(m.t==='file-end'&&incoming&&m.id===incoming.id){const f=incoming;incoming=null;$('#network').classList.remove('receiving');if(f.got!==f.size){f.entry.bad(`Incomplete file · ${size(f.got)} of ${size(f.size)}`);return;}if(!ghost){receipts.set(f.id,f.size);if(receipts.size>64)receipts.delete(receipts.keys().next().value);}
+    const blob=new Blob(f.chunks,{type:f.type||'application/octet-stream'});f.entry.finish('Received · '+size(blob.size),blob);completedCount++;completedBytes+=blob.size;activeRate=0;updateMetrics();try{sendCtl({t:'file-received',id:f.id})}catch{}if(autoload){if(window.AndroidBridge){saveNativeBlob(blob,f.name).catch(()=>{});}else{const a=f.entry.actions.querySelector('a');if(a)try{a.click()}catch{}}}toast('Received: '+f.name);}
   else if(m.t==='file-received'){const w=ackWaiters.get(m.id);if(w){clearTimeout(w.timer);ackWaiters.delete(m.id);w.resolve();}}
   else if(m.t==='file-cancel'){if(incoming&&incoming.id===m.id){incoming.entry.bad('Cancelled by sender');incoming=null;$('#network').classList.remove('receiving');activeRate=0;updateMetrics();}}
   else if(m.t==='cancel-request'){const j=outbound.find(x=>x.id===m.id);if(j)cancelJob(j);}
   else if(m.t==='text'&&typeof m.text==='string'){messageEntry('in',m.text.slice(0,20000));toast('New message received');}
 }
 function receiveBytes(buffer){if(!incoming)return;const n=buffer.byteLength||0;if(!n||incoming.got+n>incoming.size){incoming.entry.bad('Invalid or excess file data');incoming=null;$('#network').classList.remove('receiving');return;}incoming.chunks.push(buffer);incoming.got+=n;
+  // Seal groups of incoming buffers so the JS heap need not hold the entire file.
+  incoming.pendingBytes=(incoming.pendingBytes||0)+n;
+  if(incoming.pendingBytes>=4194304){
+    const start=incoming.sealed||0;
+    incoming.chunks.push(new Blob(incoming.chunks.splice(start)));
+    incoming.sealed=start+1;incoming.pendingBytes=0;
+  }
   // Keep the UI work off the per-packet path.
   const now=performance.now();
   if(now-(incoming.lastPaint??incoming.t0)<100)return;

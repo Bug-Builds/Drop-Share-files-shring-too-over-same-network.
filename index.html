@@ -139,7 +139,7 @@ dialog::backdrop{background:#1b1236b8;backdrop-filter:blur(5px)}
 #rooms .btn{padding:9px 12px;min-height:40px}
 #insideRoom label{display:flex;align-items:center;gap:8px}
 .dragging .zone{transform:scale(1.04) rotate(-1deg);background:var(--soft);box-shadow:0 0 0 8px var(--line)}
-body.dragging:has(#shareSection:not([hidden])):after{content:'Release to send files';position:fixed;inset:12px;background:#382977aa;display:grid;place-items:center;color:white;font:bold 24px system-ui;border:3px dashed #ffdf80;border-radius:25px;pointer-events:none;z-index:8}
+body.dragging:has(#shareSection:not([hidden])):after{content:'Release to add files';position:fixed;inset:12px;background:#382977aa;display:grid;place-items:center;color:white;font:bold 24px system-ui;border:3px dashed #ffdf80;border-radius:25px;pointer-events:none;z-index:8}
 </style><style>.strongRow{display:flex;align-items:center;gap:12px;justify-content:space-between;margin-top:14px;font:600 13px system-ui;cursor:pointer;color:var(--ink)}.strongRow small{display:block;font-size:11px;margin-top:3px;font-weight:400;color:var(--muted)}.strongRow input{width:21px;height:21px;flex-shrink:0;accent-color:var(--accent)}</style><link rel="icon" href="icon.png"><style>
 :root{--bg:#f6f8fc;--paper:white;--ink:#17233b;--muted:#58667d;--line:#dfe5ef;--soft:#eff3f9;--accent:#3059d9;--hot:#537bf7;--edge:var(--line);--shadow:transparent}
 :root[data-theme=dark]{--bg:#101521;--paper:#192131;--ink:#eff4ff;--muted:#afbdd4;--line:#303d52;--soft:#212e43;--accent:#99b7ff;--on:#102043}
@@ -158,12 +158,37 @@ body{display:block;padding:0;font-family:system-ui,sans-serif}
 .card,dialog{border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 28px #12264e08}
 .maincard{margin-top:clamp(24px,9vh,108px);padding:28px}
 .activity{border-radius:14px}.footer{margin-top:0;color:var(--muted);font-size:12px}
-#bridge{display:flex;align-items:center;justify-content:center;padding:8px 0 24px;color:var(--accent);background:radial-gradient(var(--line) 1px,transparent 1.2px) center/12px 12px;background-clip:content-box}
-#bridge .svg{background:var(--soft);padding:11px;width:48px;height:48px;border-radius:15px}
-#bridge span{width:88px;border-top:2px dashed var(--line);position:relative}
-#bridge i{position:absolute;width:8px;height:8px;border-radius:50%;background:currentColor;top:-5px;left:45%;box-shadow:0 0 0 5px var(--paper)}
-#bridge.search i{animation:travel 1.2s ease-in-out alternate infinite}
-#bridge.linked{display:none}
+
+:root{--accent:#354fed;--bg:#f7f9ff}
+body{background:radial-gradient(ellipse at 18% 64%,color-mix(in srgb,var(--accent) 8%,transparent),transparent 52%),var(--bg)}
+.topbar{background:transparent;padding-block:20px;border:none}
+.brand-mark{background:#354fed;transform:rotate(-7deg)}
+.desk{max-width:1080px;margin:clamp(22px,7vh,96px) auto 0;display:grid;grid-template-columns:1fr 476px;align-items:start;gap:6%;width:92%}
+.intro{padding-top:32px;min-width:0}
+.intro h1{font-size:clamp(64px,7.6vw,98px);line-height:.98;letter-spacing:-.082em;margin:0;font-weight:800}
+.intro em{font-family:Georgia,serif;font-weight:400;color:var(--accent);letter-spacing:-.07em}
+.intro p{font-size:18px;max-width:370px;color:var(--muted);line-height:1.6;margin:24px 0}
+#bridge{color:var(--accent);max-width:440px}
+#bridge svg{display:block;width:100%}
+#bridge:is(.search,.linked) .route{animation:flow 1s linear infinite}
+.jet{transition:transform .5s ease}
+#bridge:hover .jet,#bridge.search .jet{transform:translate(16px,-10px)}
+@keyframes flow{to{stroke-dashoffset:-36}}
+.panel{min-width:0}
+.panel>*{width:100%}
+.panel .maincard{margin:0;box-shadow:0 22px 65px #1428610e,0 3px 8px #14286106;border-radius:24px}
+#sectionTitle{letter-spacing:-.05em}
+#createBtn,#joinBtn{transition:box-shadow .2s;box-shadow:0 5px 12px #354fed24}
+#createBtn:hover,#joinBtn:hover{box-shadow:0 6px 20px #354fed40}
+@media(max-width:940px){
+.desk{display:block;max-width:476px;margin-top:6px}
+.intro{display:flex;align-items:center;justify-content:space-between;padding:0 6px 16px}
+.intro h1{font-size:clamp(32px,9vw,46px)}
+.intro p{display:none}
+#bridge{width:45%}
+.topbar{padding-block:14px}
+.desk:has(#bridge.linked) .intro{display:none}
+}
 #network:is(.sending,.receiving) .wire:before{content:"";position:absolute;left:0;top:-4px;background:var(--accent);width:8px;height:8px;border-radius:50%;animation:travel 1s infinite}
 #network.receiving .wire:before{animation-direction:reverse}
 .section-label{justify-content:space-between;gap:6px}h2{font-size:23px}
@@ -175,6 +200,27 @@ body{display:block;padding:0;font-family:system-ui,sans-serif}
 #qrPane{margin-top:14px}
 @media(max-width:520px){.topbar{gap:8px}.long,.androidPanel svg{display:none}.maincard{padding:18px;margin-top:20px}h2{font-size:20px}.dock button{gap:4px}.footer{font-size:11px}.brand{font-size:18px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+#tray{margin-top:18px;border:1px dashed var(--line);border-radius:13px}
+#tray.full{border-style:solid;background:var(--soft)}
+#trayHead,#trayList li,#trayActions{display:flex;align-items:center;gap:8px}
+#trayHead{padding:5px 8px;flex-wrap:wrap}
+#trayPick,#traySummary{flex:1;justify-content:flex-start;text-align:left;font-size:13px;color:var(--accent)}
+#trayPick:hover,#traySummary:hover{background:var(--soft)}
+#traySummary:after{content:"⌄";margin-left:auto}
+#traySummary[aria-expanded=true]:after{transform:rotate(180deg)}
+.stack{position:relative;isolation:isolate;display:grid;place-items:center;width:28px;height:32px;margin:0 6px 0 2px;flex:none;background:var(--accent);color:var(--on);border-radius:6px}
+.stack:before,.stack:after{content:"";position:absolute;inset:0;background:inherit;opacity:.32;border-radius:inherit;z-index:-1;transform:rotate(-16deg);transform-origin:bottom}
+.stack:after{transform:rotate(14deg)}
+#traySummary:hover .stack{transform:translateY(-2px)}
+#trayList{margin:0;padding:0 12px;max-height:165px;overflow:auto}
+#trayList li{font-size:12px;border-top:1px solid var(--line)}
+#trayList bdi{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#trayList span,#trayActions{color:var(--muted);font-size:12px}
+#trayActions{padding:4px 12px 12px;justify-content:space-between;flex-wrap:wrap}
+#trayActions button{padding:6px}
+#traySend{min-height:36px;padding-inline:14px}
+body.dragging #tray{background:var(--soft);border-color:var(--accent)}
+@media(hover:none){#trayPick span{display:none}}
 </style></head><body>
 <svg width="0" height="0" aria-hidden="true" style="position:absolute;overflow:hidden"><defs>
 <symbol id="i-send" viewBox="0 0 24 24"><path d="m21 3-7.7 18-3.4-7.9L2 9.7 21 3ZM21 3 9.9 13.1"/></symbol>
@@ -209,8 +255,30 @@ body{display:block;padding:0;font-family:system-ui,sans-serif}
 <p>Coast installs as a separate app. Keep DropShare 1.7 for its settings and pending files. Open Coast after installation to use the new version.</p>
 <p><a style="color:var(--accent);background:none;padding:0;min-height:auto;text-decoration:underline" href="./DropShare-1.7-beta.apk" download>Previous version · 1.7 beta</a></p>
 SHA-256<code>403a395381b9572f8885a5c8a61deb74d831e4f99335e8905a8ff454cc1efabd</code></div></details></section><button id="themeBtn" aria-label="Toggle color theme"></button></header>
-<main class="card maincard">
-<div id="bridge" aria-hidden="true"><svg class="svg"><use href="#i-monitor"/></svg><span><i></i></span><svg class="svg"><use href="#i-phone"/></svg></div>
+<div class="desk">
+<section class="intro">
+<h1>Pick. Pair.<br><em>Pass it on.</em></h1>
+<p>Send files, photos and text directly between devices. No sign-up required.</p>
+<div id="bridge" aria-hidden="true">
+<svg viewBox="0 0 440 212" fill="none">
+<defs>
+<linearGradient id="fold" x2=".75" y2="1"><stop stop-color="#88cfff"/><stop offset="1" stop-color="#4461fc"/></linearGradient>
+<pattern id="dots" width="15" height="15" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="currentColor" opacity=".16"/></pattern>
+</defs>
+<rect width="440" height="212" fill="url(#dots)"/>
+<path class="route" d="M1 151C124 245 221 60 131 82S149 241 315 81" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 8"/>
+<g transform="translate(38 60) rotate(-14)" stroke="#202f6b" stroke-width="2" stroke-linejoin="round">
+<rect width="62" height="52" rx="8" fill="#fff"/>
+<path d="M7 43V9H55V43Z" fill="#b4e8ff"/><circle cx="42" cy="20" r="5" fill="#ffe574" stroke="none"/><path d="M7 43L23 24L35 37L43 30L55 43Z" fill="#51cfaa"/></g>
+<g transform="translate(207 152) rotate(13)" stroke="#243575" stroke-width="2" stroke-linejoin="round"><path d="M0 4Q0 0 4 0H23L36 13V43H0Z" fill="#ffdf78"/><path d="M23 0V13H36M8 22H27M8 30H21"/></g>
+<g class="jet" stroke="#263d9f" stroke-width="2" stroke-linejoin="round">
+<path d="M242 66L403 14L346 144L304 102Z" fill="url(#fold)"/>
+<path d="M288 91L403 14L304 102L287 130Z" fill="#cadfff"/>
+<path d="M287 130L304 102L317 115Z" fill="#263d9f"/>
+<path d="M242 66L403 14L288 91Z" fill="#f7fcff"/></g>
+<path d="M204 29q0 15 14 15-14 0-14 15 0-15-14-15 14 0 14-15M389 145q0 10 10 10-10 0-10 10 0-10-10-10 10 0 10-10" fill="currentColor"/>
+</svg></div></section>
+<div class="panel"><main class="card maincard">
 <div class="section-label"><h2 id="sectionTitle">Connect devices</h2><span id="connectionStatus" class="status" role="status"><span class="status-dot"></span><span id="statusText">Not connected</span></span></div><span class="mini" id="queueBadge"></span>
 <div class="devicebar" id="network"><div class="device" aria-label="This device"><span class="device-icon" id="localIcon"><svg class="svg"><use href="#i-monitor"/></svg></span><span class="device-info"><strong id="myName">This device</strong><small>You</small></span></div><span class="wire" aria-hidden="true"></span><div class="device remote waiting" id="remoteDevice"><span class="device-icon" id="remoteIcon"><svg class="svg"><use href="#i-monitor"/></svg></span><span class="device-info"><strong id="remoteName">Other device</strong><small id="remoteHint">Not connected</small></span></div></div>
 <div id="pairingControls"><div class="pair-tabs" id="pairTabs"><button class="active" type="button" aria-pressed="true" data-tab="host"><svg class="svg"><use href="#i-zap"/></svg>My code</button><button type="button" aria-pressed="false" data-tab="join"><svg class="svg"><use href="#i-link"/></svg>Enter code</button></div>
@@ -218,6 +286,16 @@ SHA-256<code>403a395381b9572f8885a5c8a61deb74d831e4f99335e8905a8ff454cc1efabd</c
 <div id="joinPane" class="pair-content" hidden><p class="helper">Type the six-digit code</p><div id="joinCode" class="code-digits"></div><button class="btn" id="joinBtn">Connect</button><div id="joinLabel" class="pulse-inline" hidden><i></i>Connecting automatically…</div></div>
 <button id="cancelPair" hidden>Cancel pairing</button><div id="errorMsg" class="error-text" role="alert"></div><p class="connect-note">No account needed. Keep both devices online.</p></div>
 <div id="connectedControls" hidden><div class="connected-strip"><svg class="svg"><use href="#i-check"/></svg><div><strong>Ready to share</strong><small id="routeDetail">Connected securely</small></div><button class="btn small" id="disconnectBtn">Disconnect</button></div></div>
+<section id="tray" aria-label="File tray">
+<input type="file" hidden multiple id="trayInput">
+<div id="trayHead">
+<button id="trayPick"><svg class="svg"><use href="#i-upload"/></svg>Prepare files <span>or drop them here</span></button>
+<button hidden id="traySummary" aria-expanded="false" aria-controls="trayList"><span class="stack"><svg class="svg"><use href="#i-file"/></svg></span><span id="trayCount" aria-live="polite"></span></button>
+<button hidden id="traySend" class="btn">Send <svg class="svg"><use href="#i-send"/></svg></button>
+</div>
+<ul hidden id="trayList"></ul>
+<div hidden id="trayActions"><span id="trayHint"></span><button id="trayMore">+ Add</button><button id="trayClear">Clear</button></div>
+</section>
 <div class="share" id="shareSection" hidden><div id="dropzone" role="button" tabindex="0" aria-label="Choose files" class="zone"><span class="zone-icon"><svg class="svg"><use href="#i-upload"/></svg></span><span><strong>Choose files or drop them here</strong><small>Photos, videos, documents, any file</small></span></div><input type="file" id="filePicker" multiple hidden><div class="share-foot"><span id="dropHint" class="placeholder">Drop files here</span><button class="btn small secondary" id="browseBtn"><svg class="svg"><use href="#i-file"/></svg> Choose files</button></div><div class="dock"><button id="folder">Folder ZIP</button><input hidden type="file" multiple webkitdirectory id="folderFiles"><button id="clip">Paste clipboard</button></div><p id="resumeHint">Keep both tabs open. Strong connection resumes files after brief drops when both devices support it.</p><div class="text-send"><input id="messageInput" type="text" maxlength="20000" aria-label="Message" placeholder="Send a message or link…"><button class="btn" id="messageSend"><svg class="svg"><use href="#i-send"/></svg> Send</button></div></div>
 <button id="offlineEntry" class="offline-entry" type="button" hidden>
 <span class="offline-icon" aria-hidden="true">⇄</span>
@@ -244,7 +322,7 @@ SHA-256<code>403a395381b9572f8885a5c8a61deb74d831e4f99335e8905a8ff454cc1efabd</c
 </main>
 
 <details class="activity card" id="activityBox"><summary><span class="left"><svg class="svg"><use href="#i-file"/></svg>Activity</span><span class="count" id="activityCount"></span><svg class="svg chev"><use href="#i-arrow-right"/></svg></summary><div class="activity-inner"><div class="activity-head"><div class="list-filters" id="filterTabs"><button class="active" data-filter="all">All</button><button data-filter="files">Files</button><button data-filter="messages">Messages</button></div><button id="clearBtn" class="btn ghost small">Clear done</button></div><div id="transferList" class="transfer-list"><div class="empty"><strong>No activity yet</strong>Files and messages appear here.</div></div><div class="android-quick" id="androidQuick"><span><strong>Received files</strong><br><small>Saved in Downloads / DropShare</small></span><button class="btn secondary small" type="button" id="openDownloadsBtn"><svg class="svg"><use href="#i-download"/></svg> Open</button></div><div class="statsline" style="margin-top:7px"><span id="metricCount">0</span> sent/received · <span id="metricBytes">0 B</span> · <span id="metricSpeed">—</span></div><details class="extras"><summary><svg class="svg"><use href="#i-zap"/></svg> Options</summary><label><input type="checkbox" id="autoDownload"> Automatically save received files</label><p>Paste screenshots with Ctrl/⌘ + V while connected. Auto-save depends on browser settings.</p></details></div></details>
-<footer class="footer"><span><svg class="svg"><use href="#i-shield"/></svg>Encrypted device-to-device sharing</span><button id="reloadBtn">Restart</button></footer><div hidden aria-hidden="true"><span id="footerStatus"></span><span id="overviewHint"></span><span id="connectionRoute"></span></div>
+<footer class="footer"><span><svg class="svg"><use href="#i-shield"/></svg>Encrypted device-to-device sharing</span><button id="reloadBtn">Restart</button></footer></div></div><div hidden aria-hidden="true"><span id="footerStatus"></span><span id="overviewHint"></span><span id="connectionRoute"></span></div>
 </div><div class="toast-stack" id="toasts" aria-live="polite"></div>
 <script src="./qr.js"></script><script src="./zip.js"></script><script src="peerjs.min.js"></script><script>'use strict';
 const $ = s => document.querySelector(s);
@@ -307,6 +385,7 @@ function displayCode(code){
  vista.classList.toggle('search',!!code&&!connected)
 }
 function wipe(){
+ staged=[];renderTray()
  if($('#viewMedia').open)$('#viewMedia').close()
  $('#player').replaceChildren()
  for(const en of entries){if(en.objectUrl)URL.revokeObjectURL(en.objectUrl);en.node.remove()}
@@ -351,7 +430,7 @@ $('#folderFiles').onchange=async e=>{
  }
  const blob=await zip.generateAsync({type:'blob',compression:'STORE'},m=>btn.textContent='Packing '+Math.round(m.percent)+'%')
  if(!connected||channel!==dc)return toast('Device changed. Select the folder again.',true)
- queueFiles([new File([blob],(selected[0].webkitRelativePath||'Folder').split('/')[0]+'.zip',{type:'application/zip'})])
+ receiveSelection([new File([blob],(selected[0].webkitRelativePath||'Folder').split('/')[0]+'.zip',{type:'application/zip'})])
  }catch{toast('Could not pack this folder',true)}
  finally{btn.disabled=false;btn.textContent='Folder ZIP'}
 }
@@ -399,7 +478,7 @@ function setConnected(on){
   if(on)$('#routeDetail').textContent='Connected securely';
   if(window.AndroidBridge)try{AndroidBridge.setKeepAwake(!!on)}catch{}
  worldLink(on);if(on){vista.classList.remove('search');$('#radarPane').hidden=true;}else if(connected&&ghost)wipe();
- connected=on;power();
+ connected=on;power();renderTray();
  $('#pairingControls').hidden=on;$('#connectedControls').hidden=!on;
  $('#shareSection').hidden=!on;
  $('#dropzone').classList.toggle('disabled',!on);
@@ -574,7 +653,7 @@ function hello(m){
  if(partner&&!same){
    failWaiting('Device changed · retry manually');receipts.clear();
  }
- partner=token;confirmed=true;
+ partner=token;confirmed=true;renderTray();
  remoteResume=m.resume===true;
  remoteChunkLimit=Number.isSafeInteger(m.maxChunk)&&m.maxChunk>=1024?Math.min(m.maxChunk,MAX_CHUNK):16<<10;
  showRemote(m.name,m.kind);
@@ -595,7 +674,7 @@ function startRecovery(){
 function linkLost(){
  const recover=strong&&!manualStop&&!ghost&&partner&&remoteResume;
  if(recover)startRecovery();
- confirmed=false;
+ confirmed=false;renderTray();
  for(const w of ackWaiters.values()){clearTimeout(w.timer);w.reject(Error('Device disconnected'));}
  ackWaiters.clear();
  if(resumePending)resumePending.done(0);
@@ -985,14 +1064,56 @@ function receiveBytes(buffer){if(!incoming)return;const n=buffer.byteLength||0;i
   if(now-(incoming.lastPaint??incoming.t0)<100)return;
   incoming.lastPaint=now;
   const elapsed=Math.max(.2,(performance.now()-incoming.t0)/1000);const speed=incoming.got/elapsed;activeRate=speed;const eta=speed>0?Math.ceil((incoming.size-incoming.got)/speed):null;incoming.entry.progress(incoming.got,`↓ ${size(incoming.got)} of ${size(incoming.size)} · ${size(speed)}/s${eta!==null?' · '+(eta<2?'Almost done':eta+'s left'):''}`);updateMetrics();}
+let staged=[]
+function renderTray(){
+ const full=staged.length>0,ready=connected&&confirmed
+ $('#tray').hidden=connected&&!full
+ $('#tray').classList.toggle('full',full)
+ $('#trayPick').hidden=full
+ $('#traySummary').hidden=$('#trayActions').hidden=!full
+ $('#traySend').hidden=!ready||!full
+ $('#trayCount').textContent=full?staged.length+(staged.length===1?' file':' files')+' · '+size(staged.reduce((n,f)=>n+f.size,0)):''
+ $('#trayHint').textContent=ready?'Ready to send':'Held on this device'
+ const list=$('#trayList')
+ list.replaceChildren()
+ if(!full)$('#traySummary').setAttribute('aria-expanded','false')
+ list.hidden=!full||$('#traySummary').getAttribute('aria-expanded')!=='true'
+ if(list.hidden)return
+ staged.forEach((f,i)=>{
+  const li=document.createElement('li'),name=document.createElement('bdi'),bytes=document.createElement('span'),remove=document.createElement('button')
+  name.textContent=name.title=f.name
+  bytes.textContent=size(f.size)
+  remove.innerHTML=ico('x')
+  remove.setAttribute('aria-label','Remove '+f.name)
+  remove.onclick=()=>{staged.splice(i,1);renderTray()}
+  li.append(name,bytes,remove);list.append(li)
+ })
+}
+function stageFiles(files){
+ staged=staged.concat(Array.from(files))
+ renderTray()
+}
+function receiveSelection(files){
+ if(connected&&!staged.length)queueFiles(files)
+ else stageFiles(files)
+}
+$('#trayPick').onclick=$('#trayMore').onclick=()=>$('#trayInput').click()
+$('#trayInput').onchange=e=>{stageFiles(e.target.files);e.target.value=''}
+$('#traySummary').onclick=()=>{$('#traySummary').setAttribute('aria-expanded',String($('#trayList').hidden));renderTray()}
+$('#trayClear').onclick=()=>{staged=[];renderTray()}
+$('#traySend').onclick=()=>{
+ if(!connected||!confirmed||!staged.length||dc?.readyState!=='open')return
+ queueFiles(staged)
+ staged=[];renderTray()
+}
 $('#dropzone').onclick=()=>{if(connected)$('#filePicker').click();else toast('Connect a device to start sharing',true);};
 $('#dropzone').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('#dropzone').click();}};
 $('#browseBtn').onclick=()=>$('#filePicker').click();
-$('#filePicker').onchange=e=>{queueFiles(e.target.files);e.target.value='';};
-addEventListener('dragover',e=>{e.preventDefault();if(connected)document.body.classList.add('dragging');});
+$('#filePicker').onchange=e=>{receiveSelection(e.target.files);e.target.value='';};
+addEventListener('dragover',e=>{e.preventDefault();document.body.classList.add('dragging');});
 addEventListener('dragleave',e=>{if(!e.relatedTarget)document.body.classList.remove('dragging');});
-addEventListener('drop',e=>{e.preventDefault();document.body.classList.remove('dragging');if(connected&&e.dataTransfer.files.length)queueFiles(e.dataTransfer.files);});
-addEventListener('paste',e=>{if(!connected||e.target?.matches('input,textarea,[contenteditable]'))return;const list=Array.from(e.clipboardData?.files||[]);if(list.length){e.preventDefault();queueFiles(list);}});
+addEventListener('drop',e=>{e.preventDefault();document.body.classList.remove('dragging');if(e.dataTransfer.files.length)receiveSelection(e.dataTransfer.files);});
+addEventListener('paste',e=>{if(e.target?.matches('input,textarea,[contenteditable]'))return;const list=Array.from(e.clipboardData?.files||[]);if(list.length){e.preventDefault();receiveSelection(list);}});
 addEventListener('keydown',e=>{if(connected&&(e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='o'&&!e.target.matches('input,textarea')){e.preventDefault();$('#filePicker').click();}});
 document.addEventListener('click',e=>{const a=e.target.closest?.('a[target="_blank"]');if(a&&window.AndroidBridge&&/^https?:/.test(a.href)){e.preventDefault();AndroidBridge.openExternal(a.href);}},true);
 window.addEventListener('pagehide',e=>{if(e.persisted)return;for(const en of entries)if(en.objectUrl)URL.revokeObjectURL(en.objectUrl);});

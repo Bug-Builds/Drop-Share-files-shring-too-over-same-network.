@@ -221,40 +221,77 @@ body{background:radial-gradient(ellipse at 18% 64%,color-mix(in srgb,var(--accen
 #traySend{min-height:36px;padding-inline:14px}
 body.dragging #tray{background:var(--soft);border-color:var(--accent)}
 @media(hover:none){#trayPick span{display:none}}
-</style><style>#dropPortal,#portalTarget{position:fixed;z-index:110;right:18px;font:500 14px/1.35 system-ui;color:white}
-#dropPortal{pointer-events:none;bottom:max(68px,env(safe-area-inset-bottom));width:min(302px,90vw);display:grid;gap:8px}
-.portalLane,#portalHint,#portalTarget{background:#14213bf5;border:1px solid #ffffff26;border-radius:24px;padding:12px;box-shadow:0 14px 38px #0c1e4826;display:flex;align-items:center;gap:12px}
-.portalLane{animation:portalIn .36s ease-out both}
-.portalLane.out{animation-name:portalOut}
-.portalLane div{min-width:0;flex:1}
-.portalLane bdi,#portalTarget b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
-.portalLane small,#portalTarget small{color:#bccfff;font-size:12px}
-.portalLane strong{font-variant-numeric:tabular-nums}
-#dropPortal .orb,#portalTarget .orb{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:conic-gradient(#87ddff var(--fill,0%),#374669 0)}
-#dropPortal .orb i,#portalTarget .orb i{display:grid;place-items:center;background:#26375c;width:39px;height:39px;border-radius:50%;color:#bcdeff}
-#dropPortal .arrived .orb{background:#6aebbf;animation:portalPop .4s ease-out}
-#dropPortal .arrived i{color:#6aebbf}
-#dropPortal .stopped .orb{background:#f6998f}
-#portalTarget{top:40%;width:154px;flex-direction:column;gap:5px;padding:18px;animation:portalIn .24s ease-out backwards;transition:transform .18s}
-#portalTarget.armed{transform:scale(1.08);background:#2446af;border-color:#88e5ff}
-#portalTarget.armed .orb{box-shadow:0 0 0 6px #97dcff38;background:#a2ecff}
-#portalHint{animation:portalIn .25s ease-out}
-#portalHint:before{content:'';width:10px;height:10px;border-radius:50%;background:#66dfff;box-shadow:0 0 0 5px #66dfff22;margin:5px}
+</style><style>#dropPortal,#portalTarget{font:500 14px/1.35 system-ui;color:white;z-index:110;position:fixed;pointer-events:none;--aqua:#69fff1;--iris:#9274ff}
+#dropPortal{inset:0;overflow:hidden}
+.portalLane,#portalHint,#portalTarget{position:fixed;top:50%;right:0;width:min(324px,83vw);height:min(360px,54vh);transform:translateY(-50%);isolation:isolate}
+#portalHint,.portalLane.in{left:0;right:auto}
+#portalTarget{pointer-events:auto;width:min(214px,61vw)}
+#portalTarget>*{pointer-events:none}
+.gate{position:absolute;inset:0;pointer-events:none;--depth:clamp(36px,8vw,70px);--span:min(185px,45vw)}
+.in .gate,#portalHint .gate{transform:scaleX(-1)}
+.gateCore{position:absolute;right:0;top:0;width:var(--depth);height:100%;transform-origin:right center;animation:splitEdge .46s cubic-bezier(.16,1,.3,1) both}
+.gateCore:before,.gateCore:after{content:"";position:absolute;border-radius:50%}
+.gateCore:before{inset:6% -100% 6% 0;background:radial-gradient(ellipse,#09102f 15%,#111341 43%,#3b229c 57%,#7871ff 64%,#91ffff 69%,white 70%,#627dff 72%);box-shadow:0 0 7px 2px #bcffff,0 0 26px 7px #418dffad,0 0 68px 14px #703eff63,inset 0 0 8px #dfffff;border:2px solid #e1ffff}
+.gateCore:after{inset:0 -120% 0 -20%;border:1px solid #95c1ff;border-left:2px solid #bfbaff;box-shadow:0 0 14px #9584ff66;animation:gateWave 2.1s ease-in-out infinite}
+.gateSpin{position:absolute;inset:8% -93% 8% 7%;border-radius:50%;overflow:hidden;transform:translateZ(0)}
+.gateSpin:before{content:"";position:absolute;left:50%;top:50%;width:440px;height:440px;margin:-220px;background:conic-gradient(transparent 4%,#71fdff 18%,transparent 25% 49%,#ae8dff 62%,transparent 76%);animation:gateSpin 2.6s linear infinite}
+.gateSpin:after{content:"";position:absolute;inset:2% 9%;border-radius:50%;background:radial-gradient(ellipse at 55%,#050823 18%,#170e59 58%,#4c41d8 73%,#94ffff);box-shadow:inset 0 0 12px #7aedff}
+.gateCore svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.gateCore path{stroke:#edffff;fill:none;stroke-width:2;stroke-linecap:round;stroke-dasharray:24 90 2 13 8 106;animation:raceEdge 2.2s linear infinite}
+.gateCore path+path{stroke:#a18bff;stroke-width:1.5;animation-direction:reverse}
+.gateDust{position:absolute;right:0;top:0;width:100%;height:100%}
+.gateDust u{position:absolute;width:5px;height:3px;top:var(--y);right:var(--shift);background:white;box-shadow:0 0 4px #92ffff,0 0 9px #3992ff;border-radius:50%;animation:foldDust 1.7s var(--lag) infinite linear}
+.in .gateDust u,#portalHint .gateDust u{animation-direction:reverse}
+.ship{position:absolute;right:0;top:calc(50% - 25px);height:50px;width:44px;border-radius:11px;background:linear-gradient(135deg,white,#bfeaff);color:#354fed;display:grid;place-items:center;box-shadow:0 5px 16px #1f32a344,0 0 22px #48edff;animation:passGate .96s .12s cubic-bezier(.44,0,.4,1) both}
+.ship .svg{width:27px;height:27px}
+.in .ship{animation-direction:reverse;animation-delay:.66s}
+#portalTarget .ship,#portalHint .ship{display:none}
+.portalTag{position:absolute;top:50%;right:calc(clamp(36px,8vw,70px) + 13px);transform:translateY(-50%);display:flex;align-items:center;gap:9px;background:#111832f5;padding:10px 13px;box-shadow:0 5px 26px #16256030;border:1px solid #98adff75;border-radius:18px;max-width:calc(100% - clamp(36px,8vw,70px) - 20px)}
+.in .portalTag,#portalHint .portalTag{right:auto;left:calc(clamp(36px,8vw,70px) + 13px)}
+.portalLane .portalTag{animation:tagOn .3s .95s both}
+.portalLane.in .portalTag{animation-delay:1.33s}
+.portalTag div{min-width:0}
+.portalTag bdi,.portalTag b{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;max-width:134px}
+.portalTag small{font-size:11px;color:#b6cdfd;display:block;white-space:nowrap}
+.portalTag strong{font-size:13px;font-variant-numeric:tabular-nums}
+.portalTag i{display:grid;place-items:center;width:29px;height:29px;border-radius:50%;background:#243151}
+.portalTag .svg{width:16px;height:16px}
+.portalTag .orb{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:50%;background:conic-gradient(var(--aqua) var(--fill,0%),#40517b 0)}
+.arrived .orb{background:var(--aqua);color:var(--aqua)}
+.stopped .orb{background:#ff987e;color:#ff987e}
+.stopped .ship{display:none}
+.stopped .portalTag{animation-delay:0s!important}
+.arrived .gateCore,.stopped .gateCore{animation:splitEdge .46s cubic-bezier(.16,1,.3,1) both,sealEdge .48s var(--seal,1.65s) ease-in forwards}
+.arrived .gateDust,.stopped .gateDust{animation:fadeEdge .3s var(--seal,1.65s) forwards}
+.arrived .portalTag,.stopped .portalTag{transition:opacity .25s}
+.portalLane.depart .portalTag{opacity:0;animation:none}
+#portalTarget .gateCore{opacity:.78}
+#portalTarget.armed .gateCore{opacity:1}
+#portalTarget.armed .portalTag{background:#3044bc;border-color:var(--aqua)}
 body.dragging.portalDrag:after{display:none!important}
-@keyframes portalIn{from{opacity:0;transform:translateX(75%) scale(.77)}}
-@keyframes portalOut{from{opacity:0;transform:translateX(-22%) scale(.85)}}
-@keyframes portalPop{50%{transform:scale(1.18)}}
-@media(max-width:650px){#dropPortal{right:5vw;bottom:auto;top:calc(12px + env(safe-area-inset-top))}}
-@media(prefers-reduced-motion:reduce){#dropPortal *,#portalTarget{animation:none!important;transition:none!important;transform:none!important}}
-@media(prefers-reduced-motion:no-preference){
-.portalLane:before{content:"";position:absolute;right:0;top:50%;width:54%;height:3px;background:linear-gradient(90deg,transparent,#91f1ff);box-shadow:0 0 12px #6acfff;animation:portalTrail .58s ease-in both}
-.portalLane{position:relative}
-.portalLane.in:before{animation-direction:reverse}
-.portalLane.out .orb i{animation:launchFile .62s ease both}
-.portalLane.in .orb i{animation:launchFile .62s ease reverse both}
-@keyframes portalTrail{0%,100%{opacity:0}20%,75%{opacity:.96}from{transform:translateX(-85%) scaleX(.2)}to{transform:translateX(58%) scaleX(1)}}
-@keyframes launchFile{0%,100%{transform:none}40%{transform:translate(26px,-20px) rotate(18deg) scale(1.12)}76%{transform:translate(232px,0) rotate(45deg) scale(.15);opacity:1}78%{opacity:0}79%{transform:scale(.1);opacity:0}}
-}
+@keyframes splitEdge{0%{transform:scale(.035,.01);opacity:0}45%{transform:scale(.09,.92);opacity:1}80%{transform:scale(1.08,1.02)}100%{transform:scale(1)}}
+@keyframes sealEdge{to{transform:scale(.01,.08);opacity:0}}
+@keyframes fadeEdge{to{opacity:0}}
+@keyframes gateSpin{to{transform:rotate(360deg)}}
+@keyframes raceEdge{to{stroke-dashoffset:-243}}
+@keyframes gateWave{50%{transform:scale(1.08,1.035);opacity:.4}}
+@keyframes foldDust{0%{transform:translate(-190px,var(--drift));opacity:0}45%{opacity:.95}80%{transform:translate(-54px,0) scaleX(3);opacity:.9}100%{transform:translate(-4px,0);opacity:0}}
+@keyframes passGate{0%{opacity:0;transform:translate(calc(-1 * var(--span)),26px) rotate(-18deg) scale(.65)}28%{opacity:1;transform:translate(calc(-.82 * var(--span)),-22px) rotate(-10deg)}65%{opacity:1;transform:translate(-55px,-4px) rotate(14deg) scale(1.06)}100%{opacity:0;transform:translate(22px,0) rotate(30deg) scale(.12)}}
+@keyframes tagOn{from{opacity:0;transform:translateY(-40%) scale(.85)}to{opacity:1;transform:translateY(-50%)}}
+@media(max-width:660px){.portalLane.out,#portalTarget{top:68%;height:35vh}.portalLane.in,#portalHint{top:32%;height:35vh}.portalTag{padding:8px;gap:6px}.portalTag bdi{max-width:25vw}}
+@media(prefers-reduced-motion:reduce){#dropPortal *,#dropPortal *:before,#dropPortal *:after,#portalTarget *,#portalTarget *:before,#portalTarget *:after{animation:none!important;transition:none!important}.gateDust,.ship{display:none}}
+html.still .gateDust,html.still .ship{display:none}
+/* Keep the center clear during long transfers. */
+.portalLane .gate,.portalLane .portalTag{transition:scale .48s ease,opacity .3s ease}
+.portalLane .gate{transform-origin:center;transition:width .48s ease,height .48s ease,top .48s ease}
+.portalLane.out .gate{left:auto;width:100%}
+.portalLane.in .gate{right:auto;width:100%}
+.portalLane .gate{height:100%;top:0}
+.portalLane.compact .gate{height:48%;top:26%;width:38%;--depth:18px}
+.portalLane.compact .gateDust,.portalLane.compact .portalTag{opacity:0;animation:none}
+.portalLane.compact .gateCore{transition:width .45s}
+.portalLane.compact .gateSpin:before{width:200px;height:200px;margin:-100px}
+.portalLane.returning .portalTag{animation-delay:0s}
 </style></head><body>
 <svg width="0" height="0" aria-hidden="true" style="position:absolute;overflow:hidden"><defs>
 <symbol id="i-send" viewBox="0 0 24 24"><path d="m21 3-7.7 18-3.4-7.9L2 9.7 21 3ZM21 3 9.9 13.1"/></symbol>
@@ -281,14 +318,14 @@ body.dragging.portalDrag:after{display:none!important}
 <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
 </defs></svg>
 <div class="app"><header class="topbar"><div class="brand"><span class="brand-mark"> <svg class="svg"><use href="#i-send"/></svg></span>DropShare</div><section class="androidPanel" aria-label="Android app">
-<a download="DropShare-Coast-2.0-beta.apk" href="./DropShare-Coast-2.0-beta.apk">
+<a download="DropShare-DropShare-Coast-2.1-beta.apk" href="./DropShare-DropShare-Coast-2.1-beta.apk">
 <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M1 18a11 11 0 0 1 22 0Z"/><path stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="m4 4 4 6m12-6-4 6"/><g fill="#ffda68"><circle cx="7" cy="14" r="1.2"/><circle cx="17" cy="14" r="1.2"/></g></svg>
-<span><strong><span class="long">Download </span>APK ↓</strong><small>Coast 2.0 beta · Android 10+ · 7.1 MB</small></span><b aria-hidden="true">↓</b></a>
-<details><summary aria-label="Android installation details">i</summary><div class="popSheet"><strong>DropShare for Android</strong><p>Coast 2.0 beta · Android 10+ · 7.1 MB</p>
+<span><strong><span class="long">Download </span>APK ↓</strong><small>Coast 2.1 beta · Android 10+ · 7.1 MB</small></span><b aria-hidden="true">↓</b></a>
+<details><summary aria-label="Android installation details">i</summary><div class="popSheet"><strong>DropShare for Android</strong><p>Coast 2.1 beta · Android 10+ · 7.1 MB</p>
 <p>Strong connection helps keep paired devices online. Interrupted files can resume within two minutes if both devices stay open and support resume.</p>
 <p>Already using Coast? Open Settings → Check for updates. Android will ask you to confirm installation. Coast installs separately from DropShare 1.7.</p>
 <p><a style="color:var(--accent);background:none;padding:0;min-height:auto;text-decoration:underline" href="./DropShare-1.7-beta.apk" download>Previous version · 1.7 beta</a></p>
-SHA-256<code>198bf277c936b51f3512ceb2d553d8c0fb4b78403f183a018f8cedb600896eba</code></div></details></section><button id="themeBtn" aria-label="Toggle color theme"></button></header>
+SHA-256<code>22eb0dbc8e049297a098df3686c41249d59a685730d661bb96a60052a2736020</code></div></details></section><button id="themeBtn" aria-label="Toggle color theme"></button></header>
 <div class="desk">
 <section class="intro">
 <h1>Pick. Pair.<br><em>Pass it on.</em></h1>
@@ -512,6 +549,10 @@ function updateMetrics(){
 const portal=(()=>{
  const root=$('#dropPortal'),target=$('#portalTarget'),hint=$('#portalHint')
  const lanes=new Map()
+ const dust=Array.from({length:14},(_,i)=>'<u style="--y:'+(18+i*4.9)+'%;--shift:'+(i*29%43)+'px;--lag:-'+(i*37%163)/100+'s;--drift:'+(i-7)*9+'px"></u>').join('')
+ const gate='<div class="gate" aria-hidden="true"><div class="gateCore"><span class="gateSpin"></span><svg viewBox="0 0 70 340" preserveAspectRatio="none"><path d="M70 22C-21 22 -21 318 70 318"/><path d="M70 8C-37 8 -37 332 70 332"/></svg></div><div class="gateDust">'+dust+'</div><span class="ship">'+ico('file')+'</span></div>'
+ target.innerHTML=gate+'<div class="portalTag"><div><b></b><small>Drop to send</small></div></div>'
+ hint.innerHTML=gate+'<div class="portalTag">Incoming file…</div>' 
  let pinged=0,expiry,hoverTimer,edge=false
  function clearHint(){clearTimeout(expiry);hint.hidden=true}
  function preview(on){
@@ -558,18 +599,18 @@ const portal=(()=>{
  },true)
  function remove(dir){
   const old=lanes.get(dir)
-  if(old){clearTimeout(old.timer);old.el.remove();lanes.delete(dir)}
+  if(old){clearTimeout(old.timer);clearTimeout(old.fold);old.el.remove();lanes.delete(dir)}
  }
  function start(entry,dir,name,total,offset){
   if(dir==='in')clearHint()
   remove(dir)
   const el=document.createElement('div')
   el.className='portalLane '+dir
-  el.innerHTML='<span class="orb"><i>'+ico('file')+'</i></span><div><small></small><bdi></bdi></div><strong></strong>'
+  el.innerHTML=gate+'<div class="portalTag"><span class="orb"><i>'+ico('file')+'</i></span><div><small></small><bdi></bdi></div><strong></strong></div>'
   el.querySelector('small').textContent=dir==='out'?'Sending':'Receiving'
   el.querySelector('bdi').textContent=name
-  const lane={entry,el,total}
-  lanes.set(dir,lane);root.append(el)
+  const lane={entry,el,total,started:performance.now()}
+  lanes.set(dir,lane);root.append(el);lane.fold=setTimeout(()=>{if(!lane.done)el.classList.add("compact")},3100)
   progress(entry,dir,offset)
  }
  function progress(entry,dir,n){
@@ -584,7 +625,9 @@ const portal=(()=>{
  function end(entry,dir,ok){
   const l=lanes.get(dir)
   if(!l||l.entry!==entry||l.done)return
-  l.done=true
+  l.done=true;clearTimeout(l.fold);if(l.el.classList.contains("compact"))l.el.classList.add("returning");l.el.classList.remove("compact")
+  const ms=Math.max(840,(dir==='in'?2280:1960)-(performance.now()-l.started))
+  l.el.style.setProperty('--seal',ms+'ms')
   l.el.classList.add(ok?'arrived':'stopped')
   l.el.querySelector('small').textContent=ok?(dir==='out'?'Delivered':'Received'):'Stopped'
   l.el.querySelector('strong').textContent=ok?'100%':''
@@ -592,7 +635,7 @@ const portal=(()=>{
   if(ok&&dir==='in'&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
    try{window.AndroidBridge?.haptic?.()}catch{}
   }
-  l.timer=setTimeout(()=>{if(lanes.get(dir)===l)remove(dir)},1900)
+  l.timer=setTimeout(()=>{l.el.classList.add('depart');l.timer=setTimeout(()=>{if(lanes.get(dir)===l)remove(dir)},320)},ms+230)
  }
  return {start,progress,end,preview,reset(){leave(false);clearHint();remove('in');remove('out')}}
 })()
